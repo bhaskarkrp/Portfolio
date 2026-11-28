@@ -26,12 +26,12 @@ const BlurText = ({
       ? {
           filter: "blur(10px)",
           opacity: 0,
-          transform: "translate3d(0,-50px,0)",
+          transform: "translate3d(0,-16px,0)",
         }
       : {
           filter: "blur(10px)",
           opacity: 0,
-          transform: "translate3d(0,50px,0)",
+          transform: "translate3d(0,16px,0)",
         };
 
   const defaultTo = [
@@ -47,11 +47,10 @@ const BlurText = ({
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => {
+        // Animate once, then stop observing
         if (entry.isIntersecting) {
           setInView(true);
-          // observer.unobserve(ref.current);
-        }else {
-          setInView(false);
+          observer.disconnect();
         }
       },
       { threshold, rootMargin }

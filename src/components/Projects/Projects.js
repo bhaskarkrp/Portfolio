@@ -1,6 +1,5 @@
 import React, { useContext } from "react";
 import { Link } from "react-router-dom";
-import { makeStyles } from "@material-ui/core/styles";
 
 import { ThemeContext } from "../../contexts/ThemeContext";
 import { projectsData } from "../../data/projectsData";
@@ -13,85 +12,45 @@ import BlurText from "../Common/BlurText";
 function Projects() {
   const { theme } = useContext(ThemeContext);
 
-  const useStyles = makeStyles(() => ({
-    viewAllBtn: {
-      color: theme.tertiary,
-      backgroundColor: theme.primary,
-      transition: "color 0.2s",
-      "&:hover": {
-        color: theme.secondary,
-        backgroundColor: theme.primary,
-      },
-    },
-    viewArr: {
-      color: theme.tertiary,
-      backgroundColor: theme.secondary70,
-      width: "40px",
-      height: "40px",
-      padding: "0.5rem",
-      fontSize: "1.05rem",
-      borderRadius: "50%",
-      cursor: "pointer",
-      transition: "background-color 0.2s",
-      "&:hover": {
-        color: theme.tertiary,
-        backgroundColor: theme.secondary,
-      },
-    },
-  }));
-
-  const classes = useStyles();
+  if (projectsData.length === 0) return null;
 
   return (
-    <>
-      {projectsData.length > 0 && (
-        <div
-          className="projects"
-          id="projects"
-          style={{ backgroundColor: theme.secondary }}
-        >
-          <div className="projects--header">
+    <section className="projects section" id="projects">
+      <div className="section-container">
+        <div className="section-header projects--header">
+          <div>
+            <span className="section-eyebrow">Selected work</span>
             <BlurText
               text={"Projects"}
-              delay={400}
+              delay={120}
               animateBy="words"
               direction="top"
-              styles={{ color: theme.primary }}
-              // onAnimationComplete={handleAnimationComplete}
               className="blurry-name"
             />
-            {/* <h1 style={{ color: theme.primary }}>Projects</h1> */}
-          </div>
-          <div className="projects--body">
-            <div className="projects--bodyContainer">
-              {projectsData.slice(0, 6).map((project) => (
-                <SingleProject
-                  theme={theme}
-                  key={project.id}
-                  id={project.id}
-                  name={project.projectName}
-                  desc={project.projectDesc}
-                  tags={project.tags}
-                  code={project.code}
-                  demo={project.demo}
-                  image={project.image}
-                />
-              ))}
-            </div>
           </div>
           {projectsData.length > 6 && (
-            <div className="projects--viewAll">
-              <Link to="/projects">
-                <button className={classes.viewAllBtn}>
-                  View All
-                  <HiArrowRight className={classes.viewArr} />
-                </button>
-              </Link>
-            </div>
+            <Link to="/projects" className="btn btn-ghost">
+              View all <HiArrowRight />
+            </Link>
           )}
         </div>
-      )}
-    </>
+        <div className="projects--grid">
+          {projectsData.slice(0, 6).map((project) => (
+            <SingleProject
+              theme={theme}
+              key={project.id}
+              id={project.id}
+              name={project.projectName}
+              desc={project.projectDesc}
+              tags={project.tags}
+              code={project.code}
+              demo={project.demo}
+              image={project.image}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }
 

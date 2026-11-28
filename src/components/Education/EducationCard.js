@@ -1,42 +1,29 @@
-import React, { useContext } from 'react';
-import { makeStyles } from '@material-ui/core/styles';
-import Fade from 'react-reveal/Fade';
+import React from "react";
+import Fade from "react-reveal/Fade";
+import { FaGraduationCap } from "react-icons/fa";
 
-import { ThemeContext } from '../../contexts/ThemeContext';
-
-import eduImgWhite from '../../assets/svg/education/eduImgWhite.svg'
-import eduImgBlack from '../../assets/svg/education/eduImgBlack.svg'
-import './Education.css'
+import "./Education.css";
 
 function EducationCard({ id, institution, course, startYear, endYear }) {
-
-    const { theme } = useContext(ThemeContext);
-
-    const useStyles = makeStyles((t) => ({
-        educationCard : {
-            backgroundColor:theme.primary30,
-            "&:hover": {
-                backgroundColor:theme.primary50,
-            },
-        },
-    }));
-
-    const classes = useStyles();
-
-    return (
-        <Fade left>
-            <div key={id} className={`education-card ${classes.educationCard}`} >
-                <div className="educard-img" style={{backgroundColor: theme.primary}}>
-                    <img src={theme.type === 'light' ? eduImgBlack : eduImgWhite} alt="" />
-                </div>
-                <div className="education-details">
-                    <h6 style={{color: theme.primary}}>{startYear}-{endYear}</h6>
-                    <h4 style={{color: theme.tertiary}}>{course}</h4>
-                    <h5 style={{color: theme.tertiary80}}>{institution}</h5>
-                </div>
-            </div>
-        </Fade>        
-    )
+  return (
+    <li key={id} className="timeline-item">
+      <span className="timeline-dot" aria-hidden="true" />
+      <Fade bottom distance="20px">
+        <article className="education-card card">
+          <span className="education-card__icon" aria-hidden="true">
+            <FaGraduationCap />
+          </span>
+          <div className="education-card__body">
+            <h3 className="education-card__title">{course}</h3>
+            <p className="education-card__school">{institution}</p>
+          </div>
+          <span className="experience-card__date">
+            {startYear} — {endYear}
+          </span>
+        </article>
+      </Fade>
+    </li>
+  );
 }
 
-export default EducationCard
+export default EducationCard;

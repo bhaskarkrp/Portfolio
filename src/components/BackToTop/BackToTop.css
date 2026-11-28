@@ -1,24 +1,42 @@
 .backToTop {
-    position: fixed; 
-    right: 10px;
-    bottom: 60px;
-    height: 30px;
-    font-size: 3rem;
-    z-index: 999;
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 90;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background: color-mix(in srgb, var(--surface) 85%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--text);
+  font-size: 1.15rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition: opacity 0.3s, transform 0.3s var(--ease), color 0.2s, border-color 0.2s, background-color 0.2s;
 }
 
-.backToTop button {
-    outline: none;
-    border: none;
-    cursor: pointer;
-    background: none;
-    padding: 20px;
+.backToTop--visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
 }
 
-@media screen and (max-width: 800px) {
-    .backToTop { 
-        right: -10px;
-        bottom: 50px;
-        font-size: 2.75rem;
-    }
+.backToTop:hover {
+  color: #0b0d12;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+@media (max-width: 600px) {
+  .backToTop {
+    right: 1rem;
+    bottom: 1rem;
+  }
 }

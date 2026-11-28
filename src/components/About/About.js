@@ -9,57 +9,35 @@ import { Fade } from "react-reveal";
 function About() {
   const { theme } = useContext(ThemeContext);
   return (
-    <div
-      className="about"
-      id="about"
-      style={{ backgroundColor: theme.secondary }}
-    >
-      <div className="line-styling">
-        <div
-          className="style-circle"
-          style={{ backgroundColor: theme.primary }}
-        ></div>
-        <div
-          className="style-circle"
-          style={{ backgroundColor: theme.primary }}
-        ></div>
-        <div
-          className="style-line"
-          style={{ backgroundColor: theme.primary }}
-        ></div>
-      </div>
-      <div className="about-body">
+    <section className="about section" id="about">
+      <div className="section-container about-body">
         <div className="about-description">
+          <span className="section-eyebrow">About me</span>
           <BlurText
             text={aboutData.title}
-            delay={400}
+            delay={120}
             animateBy="words"
             direction="top"
-            styles={{ color: theme.primary }}
-            // onAnimationComplete={handleAnimationComplete}
             className="blurry-name"
           />
-          {/* <h2 style={{ color: theme.primary }}>{aboutData.title}</h2> */}
-          <Fade left>
-            <p style={{ color: theme.tertiary80 }}>
-              {aboutData.description1}
-              <br />
-              <br />
-            </p>
+          <Fade bottom distance="20px">
+            <p className="about-lead">{aboutData.description1}</p>
             <p
-              style={{ color: theme.tertiary80 }}
+              className="about-text"
               dangerouslySetInnerHTML={{ __html: aboutData.description2 }}
             />
           </Fade>
         </div>
-        <div className="about-img">
-          <img
-            src={aboutData.image === 1 ? theme.aboutimg2 : theme.aboutimg1}
-            alt=""
-          />
-        </div>
+        <Fade right distance="30px">
+          <div className="about-img">
+            <img
+              src={aboutData.image === 1 ? theme.aboutimg2 : theme.aboutimg1}
+              alt=""
+            />
+          </div>
+        </Fade>
       </div>
-    </div>
+    </section>
   );
 }
 

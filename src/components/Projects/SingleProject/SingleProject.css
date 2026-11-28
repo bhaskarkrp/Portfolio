@@ -1,111 +1,115 @@
 .singleProject {
-  box-shadow: 4px 4px 8px rgba(36, 3, 3, 0.2);
-  width: 90%;
-  height: 650px;
-  border-radius: 10px;
+  height: 100%;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 1.4rem 2rem;
-  position: relative;
-  cursor: pointer;
   overflow: hidden;
-  border: 2px solid yellow;
 }
 
-.projectContent {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  align-items: center;
-  justify-content: space-between;
+.singleProject:hover {
+  transform: translateY(-4px);
+}
+
+.project--media {
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border);
+}
+
+.project--media img {
   width: 100%;
   height: 100%;
+  object-fit: cover;
+  object-position: top;
+  transition: transform 0.6s var(--ease);
 }
 
-.projectContent > h2 {
-  font-family: var(--primaryFont);
-  font-style: normal;
+.singleProject:hover .project--media img {
+  transform: scale(1.04);
+}
+
+.project--body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 1.35rem 1.4rem 1.4rem;
+}
+
+.project--title {
+  font-family: var(--displayFont);
+  font-size: 1.2rem;
   font-weight: 600;
-  font-size: 1.525rem;
-  line-height: 110%;
-  text-align: center;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  margin-bottom: 0.5rem;
 }
 
-.projectContent > img {
-  width: 100%;
-  height: 60%;
-  transition: opacity 0.7s 0.3s;
-}
-
-/* .singleProject:hover img{
-    opacity: 0;
-} */
-
-.project--showcaseBtn {
-  display: flex;
-  align-items: center;
-  justify-content: space-evenly;
-  width: 100%;
-}
-
-.project--showcaseBtn > a {
-  cursor: pointer;
-  text-decoration: none;
-  transition: transform 0.5s 0.3s;
-}
-
-/* .project--showcaseBtn a:nth-child(2) {
-    transform: translateX(-140px) scale(1.1) !important;
-} */
-
-.singleProject .project--desc {
-  /* position: absolute; */
-  width: 95%;
-  height: auto;
-  left: 0;
-  bottom: 20px;
-  /* transform: translate(-110%,40%); */
-  padding: 18px;
-  border-radius: 20px 20px;
-  /* transition: transform 0.9s; */
-  line-height: 110%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.project--desc {
   font-family: var(--primaryFont);
+  font-size: 0.925rem;
+  line-height: 1.65;
+  color: var(--muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
-/* .singleProject .project--desc{
-    transform: translate(-2%,40%);
-} */
-
-.singleProject .project--lang {
-  /* position: absolute; */
-  bottom: 20px;
-  right: 0;
-  width: 100%;
-  font-size: 0.8rem;
+.project--tags {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
   display: flex;
-  justify-content: center;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem;
-  flex-direction: row;
-  border-radius: 10px 10px;
-  /* transform: translateX(100%); */
-  transition: transform 0.5s 0.3s;
-  padding: 0.825rem;
+  gap: 0.4rem;
 }
 
-/* .singleProject .project--lang{
-    transform: translateX(0);
-} */
-
-.project--lang > span {
+.project--tags li {
   font-family: var(--primaryFont);
+  font-size: 0.75rem;
   font-weight: 500;
-  word-break: break-word;
-  line-height: 100%;
+  color: var(--muted);
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+
+.project--actions {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: auto;
+  padding-top: 1.25rem;
+}
+
+.project--link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: 38px;
+  padding: 0 0.95rem;
+  border-radius: 999px;
+  font-family: var(--primaryFont);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  transition: color 0.2s, border-color 0.2s, background-color 0.2s;
+}
+
+.project--link:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.project--link-primary {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+
+.project--link-primary:hover {
+  background: var(--accent);
+  color: #0b0d12;
 }

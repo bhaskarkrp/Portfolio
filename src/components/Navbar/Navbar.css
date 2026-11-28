@@ -1,95 +1,194 @@
 .navbar {
-  height: 6.5rem;
-  position: absolute;
-  background-color: transparent;
-  z-index: 99;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  border-bottom: 1px solid transparent;
+  transition: background-color 0.3s, border-color 0.3s, backdrop-filter 0.3s;
 }
 
-.navLink-scroll {
-  scroll-behavior: smooth;
-  overflow-y: scroll;
-}
-
-.navLink-scroll::-webkit-scrollbar {
-  height: 0;
-  width: 0;
-}
-.navLink-scroll::-webkit-scrollbar-thumb {
-  background-color: transparent;
+.navbar--scrolled {
+  background: color-mix(in srgb, var(--bg) 75%, transparent);
+  backdrop-filter: saturate(160%) blur(14px);
+  -webkit-backdrop-filter: saturate(160%) blur(14px);
+  border-bottom-color: var(--border);
 }
 
 .navbar--container {
+  max-width: var(--container);
+  margin: 0 auto;
+  height: 72px;
+  padding: 0 var(--gutter);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  width: 100%;
-  padding: 0 3rem;
-  margin-top: 1rem;
+  gap: 1.5rem;
 }
 
-.navbar--container > h1 {
-  font-family: "BestermindRegular";
-  color: var(--primary-2);
-  font-size: 2.5rem;
+.navbar--logo {
+  font-family: "BestermindRegular", var(--displayFont);
+  font-size: 1.9rem;
+  color: var(--text);
   user-select: none;
+  line-height: 1;
 }
 
-.navLink--container {
-  margin-top: 5rem;
+.navbar--links {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
 }
 
+.navbar--links a {
+  font-family: var(--primaryFont);
+  font-size: 0.925rem;
+  font-weight: 500;
+  color: var(--muted);
+  padding: 0.5rem 0.85rem;
+  border-radius: 999px;
+  transition: color 0.2s, background-color 0.2s;
+}
+
+.navbar--links a:hover {
+  color: var(--text);
+  background: var(--surface-2);
+}
+
+.navbar--actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.navbar--resume {
+  font-family: var(--primaryFont);
+  font-size: 0.925rem;
+  font-weight: 500;
+  color: var(--muted);
+  transition: color 0.2s;
+}
+
+.navbar--resume:hover {
+  color: var(--accent);
+}
+
+.navbar--cta {
+  height: 40px;
+  padding: 0 1.1rem;
+  font-size: 0.9rem;
+}
+
+.navbar--menu {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 1.4rem;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.navbar--menu:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ---------- Drawer ---------- */
 .drawer > .MuiBackdrop-root {
-  background: rgba(33, 33, 33, 0.15) !important;
-  backdrop-filter: blur(20px) !important;
+  background: rgba(5, 6, 9, 0.5) !important;
+  backdrop-filter: blur(6px) !important;
 }
 
-@media (max-width: 1100px) {
-  .navbar--container {
-    padding: 0 2rem;
+.navbar--drawer {
+  width: min(320px, 85vw);
+  background: var(--surface) !important;
+  color: var(--text) !important;
+  border-left: 1px solid var(--border);
+  padding: 1.25rem;
+}
+
+.drawer--header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+
+.drawer--close {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.drawer--close:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.drawer--links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  overflow-y: auto;
+}
+
+.drawer--item {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.8rem 0.9rem;
+  border-radius: 12px;
+  font-family: var(--primaryFont);
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text);
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.drawer--item:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.drawer--icon {
+  font-size: 1.1rem;
+  color: var(--muted);
+  transition: color 0.2s;
+}
+
+.drawer--item:hover .drawer--icon {
+  color: var(--accent);
+}
+
+@media (max-width: 980px) {
+  .navbar--links,
+  .navbar--resume {
+    display: none;
   }
-  .navbar--container > h1 {
-    font-size: 2.2rem;
-  }
-  .nav-menu {
-    font-size: 2.2rem;
-    margin-top: -1.5rem;
+  .navbar--menu {
+    display: inline-flex;
   }
 }
 
-@media (max-width: 800px) {
-  .navLink--container {
-    margin-top: 3rem;
+@media (max-width: 480px) {
+  .navbar--cta {
+    display: none;
   }
-}
-
-@media (max-width: 600px) {
-  .nav-menu {
-    color: var(--primary-2);
-  }
-  .navbar--container > h1 {
-    font-size: 2rem;
-  }
-  .nav-menu:hover {
-    color: var(--primary-2);
-  }
-  .MuiDrawer-paper {
-    border-radius: 0 !important;
-  }
-}
-
-@media only screen and (min-device-width: 320px) and (max-device-width: 480px) and (-webkit-device-pixel-ratio: 2) and (device-aspect-ratio: 2/3) {
-  .navbar {
-    height: 5rem;
-  }
-  .navbar--container {
-    padding: 0 1rem;
-    margin-top: 0rem;
-  }
-  .navbar--container > h1 {
-    font-size: 1.5rem;
+  .navbar--logo {
+    font-size: 1.6rem;
   }
 }

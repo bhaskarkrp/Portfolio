@@ -1,52 +1,27 @@
-import React, { useState, useContext } from 'react';
-import { IoIosArrowDropupCircle } from 'react-icons/io';
-import { makeStyles } from '@material-ui/core/styles';
+import React, { useEffect, useState } from "react";
+import { HiArrowUp } from "react-icons/hi";
 
-import { ThemeContext } from '../../contexts/ThemeContext';
-import './BackToTop.css';
+import "./BackToTop.css";
 
 function BackToTop() {
-    const [visible, setVisible] = useState(false);
+  const [visible, setVisible] = useState(false);
 
-    const { theme } = useContext(ThemeContext);
+  useEffect(() => {
+    const toggleVisible = () => setVisible(window.scrollY > 400);
+    window.addEventListener("scroll", toggleVisible, { passive: true });
+    return () => window.removeEventListener("scroll", toggleVisible);
+  }, []);
 
-    const toggleVisible = () => {
-        const scrolled = document.documentElement.scrollTop;
-        if (scrolled > 300) {
-            setVisible(true);
-        } else if (scrolled <= 300) {
-            setVisible(false);
-        }
-    };
-
-    const scrollToTop = () => {
-        window.scrollTo({
-            top: 0,
-            behavior: 'smooth',
-        });
-    };
-
-    window.addEventListener('scroll', toggleVisible);
-
-    const useStyles = makeStyles(() => ({
-        icon: {
-            fontSize: '3rem',
-            color: theme.tertiary,
-        },
-    }));
-
-    const classes = useStyles();
-
-    return (
-        <div
-            style={{ display: visible ? 'inline' : 'none' }}
-            className='backToTop'
-        >
-            <button onClick={scrollToTop} aria-label='Back to top'>
-                <IoIosArrowDropupCircle className={classes.icon} />
-            </button>
-        </div>
-    );
+  return (
+    <button
+      className={`backToTop ${visible ? "backToTop--visible" : ""}`}
+      onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+      aria-label="Back to top"
+      tabIndex={visible ? 0 : -1}
+    >
+      <HiArrowUp />
+    </button>
+  );
 }
 
 export default BackToTop;

@@ -1,14 +1,23 @@
 import wowAward from "../components/Landing/img/wow awards.jpeg";
 import shiningStar from "../components/Landing/img/shiningStar.jpeg";
 import winAsATeam from "../components/Landing/img/nikeWinAsTeam.jpeg";
+import Maximizers2026 from "../components/Landing/img/maximizers.jpeg";
 
 export const achievementData = {
-  bio: "Achievements are milestones or accomplishments that demonstrate growth, progress, and success in a particular area of life. They can range from personal, to professional, to societal. Recognizing and celebrating achievements can boost confidence, increase motivation, and provide a sense of fulfillment and satisfaction.",
+  bio: "A few milestones I'm proud of: recognition from the teams I've worked with for shipping high-impact work, solving hard problems, and raising the bar for the products we build.",
   achievements: [
+    {
+      id: -1,
+      title: "MAXIMIZers 2026 - Win as a Team Award",
+      details: `For going beyond engineering to own downstream integration end to end, from design and development to on-boarding, driving adoption across 8+ downstream consumer teams.`,
+      date: "Nov, 2026",
+      field: "Nike",
+      image: Maximizers2026,
+    },
     {
       id: 0,
       title: "Win as a Team Award",
-      details: `Recognized with Win as a Team Award for building mass-BOM edit capability that saves 4,000 hours annually by enabling bulk operations across 1,000+ BOMs. Designed high-performance governed workflow handling upto 60,000 BOMs with zero lag using virtualization and incremental rendering, directly unblocking sustainability, compliance, and cost initiatives across Nike's FW Development Integration team.`,
+      details: `Recognized with Win as a Team Award for building mass-BOM edit capability that saves 4,000 hours annually by enabling bulk operations across 1,000+ BOMs. Designed high-performance governed workflow handling up to 60,000 BOMs with zero lag using virtualization and incremental rendering, directly unblocking sustainability, compliance, and cost initiatives across Nike's FW Development Integration team.`,
       date: "Jan, 2026",
       field: "Nike",
       image: winAsATeam,
@@ -23,15 +32,15 @@ organizational profitability through strategic approaches and a dedication to ex
       field: "InspironLabs",
       image: shiningStar,
     },
-    {
-      id: 2,
-      title: "Ripple Effect Award",
-      details:
-        "Received recognition for conducting an interactive session on Frontend Development, emphasizing HTML, CSS, React, and Redux for the Backend team.",
-      date: "Jun, 2023",
-      field: "InspironLabs",
-      image: "",
-    },
+    // {
+    //   id: 2,
+    //   title: "Ripple Effect Award",
+    //   details:
+    //     "Received recognition for conducting an interactive session on Frontend Development, emphasizing HTML, CSS, React, and Redux for the Backend team.",
+    //   date: "Jun, 2023",
+    //   field: "InspironLabs",
+    //   image: "",
+    // },
     {
       id: 3,
       title: "Wow Awards - Warriors of waste",

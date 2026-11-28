@@ -1,50 +1,38 @@
-import React, { useContext } from 'react';
-import { makeStyles } from '@material-ui/core/styles';
-import Fade from 'react-reveal/Fade';
+import React from "react";
+import Fade from "react-reveal/Fade";
+import { AiOutlineCalendar } from "react-icons/ai";
+import { HiOutlineOfficeBuilding } from "react-icons/hi";
 
-import { ThemeContext } from '../../contexts/ThemeContext';
+import "./Achievement.css";
 
-import { AiOutlineFolder } from "react-icons/ai";
-
-import './Achievement.css'
-
-function AchievementCard({id, title, details, date, field, image}) {
-
-    const { theme } = useContext(ThemeContext);
-
-    const useStyles = makeStyles((t) => ({
-        achievementCard : {
-            backgroundColor:theme.primary30,
-            "&:hover": {
-                backgroundColor:theme.primary50,
-            },
-        },
-    }));
-
-    const classes = useStyles();
-    return (
-        <Fade left>
-           <div key={id} className={`achievement-card ${classes.achievementCard}`}>
-               <div className="achievecard-content">
-                    <div className="achievecard-details1">
-                        <h2 style={{color: theme.tertiary}}>{title}</h2>
-                        <p style={{color: theme.tertiary80}}>{details}</p>
-                    </div>
-                    <div className="achievecard-details2" style={{color: theme.primary}}>
-                        <h5>{date}</h5>
-                        <div className="achievecard-field">
-                            <AiOutlineFolder />
-                            <h5>{field}</h5>
-                        </div>   
-                    </div>
-                </div> 
-                <div className="achievecard-imgcontainer">
-                    { image && <img src={image} alt="" /> }
-                </div>
-           </div>
-        </Fade>
-        
-    )
+function AchievementCard({ id, title, details, date, field, image }) {
+  return (
+    <Fade bottom distance="20px">
+      <article key={id} className="achievement-card card">
+        {image && (
+          <div className="achievement-card__media">
+            <img src={image} alt={title} loading="lazy" />
+          </div>
+        )}
+        <div className="achievement-card__content">
+          <div className="achievement-card__meta">
+            {date && (
+              <span>
+                <AiOutlineCalendar /> {date}
+              </span>
+            )}
+            {field && (
+              <span>
+                <HiOutlineOfficeBuilding /> {field}
+              </span>
+            )}
+          </div>
+          <h3 className="achievement-card__title">{title}</h3>
+          <p className="achievement-card__details">{details}</p>
+        </div>
+      </article>
+    </Fade>
+  );
 }
 
-export default AchievementCard
+export default AchievementCard;

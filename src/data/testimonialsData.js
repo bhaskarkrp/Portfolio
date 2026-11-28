@@ -9,17 +9,40 @@ import girl from "../assets/png/girl_dev.png";
 
 export const testimonialsData = [
   {
+    id: 0.11,
+    name: "Akash Shah",
+    title: "Engineering Manager at Nike",
+    text: "You have been so much more than a SWE2. You have raised the bar for what that role can mean within a team. You took ownership of the entire downstream implementation, understood them deeply, tested them thoroughly that comes your way. Watching you embrace unfamiliar problems, build confidence, and grow into a more versatile engineer has been wonderful.",
+    image: boy,
+  },
+  {
     id: 0.1,
     name: "Pankaj Sahni",
-    title: "Senior Enginnering Manager at Nike",
+    title: "Senior Engineering Manager at Nike",
     text: "MassBOM was at risk due to external dependencies. Bhaskar(Win as a Team) played a pivotal role by delivering major features at lightning speed, ensuring we met our deadlines.",
+    image: boy,
+  },
+  {
+    id: 0.2,
+    name: "Sumit Suman",
+    title: "Senior Technical Product Manager at Nike",
+    text: `Big high‑five on shipping Mass BOM Edit to prod; it’s exciting to see this capability live.
+Thank you for consistently moving the build forward during the long stretch from development into UAT and then into production readiness. Thank you for taking things head-on and pushing it over the line while we were iterating through UAT.
+You are a reliable builder who helps turn a roadmap into something users can trust. `,
     image: boy,
   },
   {
     id: 0,
     name: "Srinath Kudal",
-    title: "Enginnering Manager at Nike",
+    title: "Engineering Manager at Nike",
     text: "Bhaskar(Be on the Offense Always) has made an exceptional impact since joining out team one month ago. He developed multiple approaches for data storage in out frontend application, complete with performance metrics, which helped us select the optimal solution and significantly improve application performance. AS a new team member, his contributions exceed expectations, and his innovative thinking is truly next level.",
+    image: boy,
+  },
+  {
+    id: 0.3,
+    name: "Joffin Joy",
+    title: "Software Engineer 2 at Nike",
+    text: `Honestly, this high-five is coming in a bit late, but I want to highlight how wonderful it was working with you during the sprints where we took the lead on some of the primary deliverables. During our long stints of collaboration, which sometimes extended deep into the night, your ability to harmonise efforts with your teammate stood out the most for me, a certain kind of technical empathy was clearly on show. Engineering can be challenging at times, but great teammates make it possible to strive for tough excellence. It wasn’t easy, but working with you, and because of you, we were able to achieve our goals, which included quite a few deliverables in Q4 and intermediary demos. I’m truly grateful for the experience and look forward to more.`,
     image: boy,
   },
   {

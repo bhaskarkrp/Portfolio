@@ -1,85 +1,64 @@
 .projectPage {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-start;
-    min-height: 100vh;
+  min-height: 100vh;
+  background: var(--bg);
+  padding: 2rem 0 var(--section-pad);
+}
+
+.projectPage-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--primaryFont);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--muted);
+  transition: color 0.2s;
+}
+
+.projectPage-back:hover {
+  color: var(--accent);
 }
 
 .projectPage-header {
-    height: 35vh;
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-}
-
-.projectPage-header > h1 {
-    font-size: 4rem;
-    font-family: var(--primaryFont);
-}
-
-.projectPage-container {
-    padding: 3rem 2rem;
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-start;
+  padding: clamp(2.5rem, 6vw, 4rem) 0 2.5rem;
 }
 
 .projectPage-search {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: min(100%, 420px);
+  height: 48px;
+  margin-top: 1.25rem;
+  padding: 0 1rem;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  color: var(--muted);
+  transition: border-color 0.2s;
 }
 
-.project-container {
-    margin-top: 5rem;
-    width: 100%;
+.projectPage-search:focus-within {
+  border-color: var(--accent);
 }
 
-.project-grid {
-    display: flex;
-    gap: 4rem; 
+.projectPage-search input {
+  flex: 1;
+  height: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  font-family: var(--primaryFont);
+  font-size: 0.95rem;
 }
 
-@media (min-width: 992px) and (max-width: 1380px) {
-
+.projectPage-search input::placeholder {
+  color: var(--muted);
 }
 
-@media screen and (max-width: 992px) {
-    .projectPage-header {
-        height: 25vh;
-        width: 100%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
-
-    .project-grid {
-        gap: 3rem;
-    }
-}
-
-@media screen and (max-width: 702px) {
-    .project-grid {
-        gap: 1.5rem;
-    }
-}
-
-@media screen and (max-width: 550px) {
-    .projectPage-header h1 {
-        font-size: 3rem;
-    }
-}
-@media screen and (max-width: 400px) {
-    .projectPage-header {
-        height: 20vh;
-    }
-    .projectPage-header h1 {
-        font-size: 2.5rem;
-    }
+.projectPage-empty {
+  margin-top: 2rem;
+  font-family: var(--primaryFont);
+  color: var(--muted);
 }

@@ -16,7 +16,6 @@ import {
   Achievement,
 } from "../../components";
 import { headerData } from "../../data/headerData";
-import BackgroundAnimation from "../../components/Common/BackgroundAnimation/BackgroundAnimation";
 
 function Main() {
   return (
@@ -24,19 +23,20 @@ function Main() {
       <Helmet>
         <title>{headerData.name} - Portfolio</title>
       </Helmet>
-      <BackgroundAnimation />
       <Navbar />
-      <Landing />
-      <About />
-      <Services />
-      <Skills />
-      <Experience />
-      <Testimonials />
-      <Achievement />
-      <Projects />
-      <Education />
-      {/* {<Blog />} */}
-      <Contacts />
+      <main>
+        <Landing />
+        <About />
+        <Services />
+        <Skills />
+        <Experience />
+        <Testimonials />
+        <Achievement />
+        <Projects />
+        <Education />
+        {/* {<Blog />} */}
+        <Contacts />
+      </main>
       <Footer />
     </div>
   );

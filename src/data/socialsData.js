@@ -13,5 +13,5 @@ export const socialsData = {
   gitlab: "https://gitlab.com/",
   youtube: "https://youtube.com/",
   resume:
-    "https://drive.google.com/file/d/1W5XO6m-uPA11c-PuPYVJTAKOzh1n-3bK/view?usp=sharing",
+    "https://drive.google.com/file/d/1fFcWFe2GWWzNBL-EQdzvCd-8EuJ1IdHM/view?usp=sharing",
 };

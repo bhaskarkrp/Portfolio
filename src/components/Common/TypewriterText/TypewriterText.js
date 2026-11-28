@@ -33,10 +33,10 @@ const TypewriterText = ({ texts = [] }) => {
   }, [currentTextIndex, currentCharIndex, texts]);
 
   return (
-    <div className="container">
-      <h2 className="text" style={{ color: theme.primary }}>
+    <div className="typewriter">
+      <h2 className="typewriter--text" style={{ color: theme.primary }}>
         {displayedText}
-        <span className="cursor"> |</span>
+        <span className="typewriter--cursor" aria-hidden="true" />
       </h2>
     </div>
   );

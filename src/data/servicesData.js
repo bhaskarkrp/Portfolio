@@ -31,7 +31,7 @@ export const servicesData = [
   // },
   {
     id: 4,
-    title: "Tutorings",
+    title: "Tutoring",
     icon: <FaChalkboardTeacher />,
   },
   {

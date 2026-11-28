@@ -1,6 +1,10 @@
 :root {
-    --primaryFont: 'Poppins', sans-serif;
-    /* --primaryFont: 'Montserrat', sans-serif; */
-    /* --primaryFont: 'Raleway', sans-serif; */
+  --primaryFont: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --displayFont: 'Space Grotesk', 'Inter', system-ui, sans-serif;
 }
 
+.app {
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}

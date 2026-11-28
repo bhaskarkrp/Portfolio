@@ -1,47 +1,41 @@
-import React,{useContext} from 'react';
+import React from "react";
 
-import { ThemeContext } from '../../contexts/ThemeContext';
+import "./Experience.css";
 
-import './Experience.css';
-
-import { experienceData } from '../../data/experienceData'
-import ExperienceCard from './ExperienceCard';
-import BlurText from '../Common/BlurText';
+import { experienceData } from "../../data/experienceData";
+import ExperienceCard from "./ExperienceCard";
+import BlurText from "../Common/BlurText";
 
 function Experience() {
-
-    const { theme } = useContext(ThemeContext);
-    return (
-        <div className="experience" id="experience" style={{backgroundColor: theme.secondary}}> 
-             <div className="experience-body">
-                 <div className="experience-image">
-                     <img src={theme.expimg} alt="" />
-                 </div>
-                 <div className="experience-description">
-                    <BlurText
-                        text={'Experience'}
-                        delay={400}
-                        animateBy="words"
-                        direction="top"
-                        styles={{ color: theme.primary }}
-                        // onAnimationComplete={handleAnimationComplete}
-                        className="blurry-name"
-                    />
-                    {/* <h1 style={{color:theme.primary}}>Experience</h1> */}
-                    {experienceData.map(exp =>(
-                        <ExperienceCard 
-                            key={exp.id}
-                            id={exp.id}
-                            jobtitle={exp.jobtitle}
-                            company={exp.company}
-                            startYear={exp.startYear}
-                            endYear={exp.endYear}
-                            details={exp.details}/>
-                    ))}
-                 </div>
-             </div>
+  return (
+    <section className="experience section" id="experience">
+      <div className="section-container">
+        <div className="section-header">
+          <span className="section-eyebrow">Career</span>
+          <BlurText
+            text={"Experience"}
+            delay={120}
+            animateBy="words"
+            direction="top"
+            className="blurry-name"
+          />
         </div>
-    )
+        <ol className="timeline">
+          {experienceData.map((exp) => (
+            <ExperienceCard
+              key={exp.id}
+              id={exp.id}
+              jobtitle={exp.jobtitle}
+              company={exp.company}
+              startYear={exp.startYear}
+              endYear={exp.endYear}
+              details={exp.details}
+            />
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
 }
 
-export default Experience
+export default Experience;

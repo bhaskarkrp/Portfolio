@@ -1,233 +1,94 @@
-import React, { useContext } from "react";
-import { Button } from "@material-ui/core";
+import React from "react";
 import { NavHashLink as NavLink } from "react-router-hash-link";
-import { makeStyles } from "@material-ui/core/styles";
 
 import "./Landing.css";
-import { ThemeContext } from "../../contexts/ThemeContext";
 import { headerData } from "../../data/headerData";
 import { socialsData } from "../../data/socialsData";
 import proPic from "./img/profile_prof.png";
-// import proPic from "./img/professional_pic.jpg";
 
-import {
-  FaInstagram,
-  FaLinkedin,
-  FaGithub,
-  FaTwitter,
-} from "react-icons/fa";
-
+import { FaInstagram, FaLinkedin, FaGithub, FaTwitter } from "react-icons/fa";
 import { SiLeetcode } from "react-icons/si";
+import { HiArrowRight, HiDownload } from "react-icons/hi";
 import TypewriterText from "../Common/TypewriterText/TypewriterText";
 import BlurText from "../Common/BlurText";
 import { Fade } from "react-reveal";
+import { RESUME_URL } from "../Navbar/Navbar";
+
+const socials = [
+  { href: socialsData.linkedIn, icon: FaLinkedin, label: "LinkedIn" },
+  { href: socialsData.github, icon: FaGithub, label: "GitHub" },
+  { href: socialsData.twitter, icon: FaTwitter, label: "Twitter" },
+  { href: socialsData.leetcode, icon: SiLeetcode, label: "LeetCode" },
+  { href: socialsData.instagram, icon: FaInstagram, label: "Instagram" },
+].filter((s) => s.href);
 
 function Landing() {
-  const { theme, drawerOpen } = useContext(ThemeContext);
-
-  const useStyles = makeStyles((t) => ({
-    resumeBtn: {
-      color: theme.primary,
-      borderRadius: "30px",
-      textTransform: "inherit",
-      textDecoration: "none",
-      width: "150px",
-      fontSize: "1rem",
-      fontWeight: "500",
-      height: "50px",
-      fontFamily: "var(--primaryFont)",
-      border: `3px solid ${theme.primary}`,
-      transition: "100ms ease-out",
-      position: "relative",
-      overflow: "hidden",
-      "&:hover": {
-        backgroundColor: theme.tertiary,
-        color: theme.secondary,
-        border: `3px solid ${theme.tertiary}`,
-      },
-      "&::before": {
-        // Added shine effect
-        content: '""',
-        position: "absolute",
-        top: 0,
-        left: "-100%",
-        width: "15%",
-        height: "100%",
-        background: `linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.3), transparent)`,
-        animation: "$shine 2.5s infinite linear",
-      },
-      [t.breakpoints.down("sm")]: {
-        width: "180px",
-      },
-    },
-    "@keyframes shine": {
-      "100%": {
-        left: "200%",
-      },
-    },
-    contactBtn: {
-      backgroundColor: theme.primary,
-      color: theme.secondary,
-      borderRadius: "30px",
-      textTransform: "inherit",
-      textDecoration: "none",
-      width: "150px",
-      height: "50px",
-      fontSize: "1rem",
-      fontWeight: "500",
-      fontFamily: "var(--primaryFont)",
-      border: `3px solid ${theme.primary}`,
-      transition: "100ms ease-out",
-      "&:hover": {
-        backgroundColor: theme.secondary,
-        color: theme.tertiary,
-        border: `3px solid ${theme.tertiary}`,
-      },
-      [t.breakpoints.down("sm")]: {
-        display: "none",
-      },
-    },
-  }));
-
-  const classes = useStyles();
-
   return (
-    <div className="landing">
+    <section className="landing" id="home">
+      <div className="landing--glow" aria-hidden="true" />
+      <div className="landing--grid" aria-hidden="true" />
+
       <div className="landing--container">
-        <div
-          className="landing--container-left"
-          style={{ backgroundColor: theme.primary }}
-        >
-          <div className="lcl--content">
-            {socialsData.linkedIn && (
-              <a href={socialsData.linkedIn} target="_blank" rel="noreferrer">
-                <FaLinkedin
-                  className="landing--social"
-                  style={{ color: theme.secondary }}
-                  aria-label="LinkedIn"
-                />
-              </a>
-            )}
-            {socialsData.github && (
-              <a href={socialsData.github} target="_blank" rel="noreferrer">
-                <FaGithub
-                  className="landing--social"
-                  style={{ color: theme.secondary }}
-                  aria-label="GitHub"
-                />
-              </a>
-            )}
-            {socialsData.instagram && (
-              <a href={socialsData.instagram} target="_blank" rel="noreferrer">
-                <FaInstagram
-                  className="landing--social"
-                  style={{ color: theme.secondary }}
-                  aria-label="Twitter"
-                />
-              </a>
-            )}
-            {socialsData.twitter && (
-              <a href={socialsData.twitter} target="_blank" rel="noreferrer">
-                <FaTwitter
-                  className="landing--social"
-                  style={{ color: theme.secondary }}
-                  aria-label="Twitter"
-                />
-              </a>
-            )}
-            {socialsData.leetcode && (
-              <a href={socialsData.leetcode} target="_blank" rel="noreferrer">
-                <SiLeetcode
-                  className="landing--social"
-                  style={{ color: theme.secondary }}
-                  aria-label="Twitter"
-                />
-              </a>
-            )}
-            {/* {socialsData.youtube && (
-              <a href={socialsData.youtube} target="_blank" rel="noreferrer">
-                <FaYoutube
-                  className="landing--social"
-                  style={{ color: theme.secondary }}
-                  aria-label="YouTube"
-                />
-              </a>
-            )} */}
-            {/* {socialsData.blogger && (
-              <a href={socialsData.blogger} target="_blank" rel="noreferrer">
-                <FaBlogger
-                  className="landing--social"
-                  style={{ color: theme.secondary }}
-                  aria-label="Blogger"
-                />
-              </a>
-            )} */}
-          </div>
-        </div>
-        <img
-          src={proPic}
-          alt=""
-          className="landing--img"
-          style={{
-            opacity: `${drawerOpen ? "0" : "1"}`,
-            borderColor: theme.secondary,
-          }}
-        />
-        <div
-          className="landing--container-right"
-          style={{ backgroundColor: theme.secondary }}
-        >
-          <div className="lcr--content" style={{ color: theme.tertiary }}>
-            <BlurText
-              text={headerData.smallIntro}
-              delay={400}
-              animateBy="words"
-              direction="top"
-              // onAnimationComplete={handleAnimationComplete}
-              className="blurry-name"
-            />
-            {/* <h1>{headerData.smallIntro}</h1> */}
-            <TypewriterText texts={headerData.title} />
-            <Fade right>
-              <p>{headerData.desciption}</p>
+        <div className="landing--content">
+          <span className="landing--badge">
+            <span className="landing--dot" />
+            Open to new opportunities
+          </span>
 
-              <div className="lcr-buttonContainer">
-                {headerData.resumePdf && (
-                  <a
-                  href="#resume"
-                  // download="Manasvi_Sharma_Resume"
-                  // target="_blank"
-                  // rel="noreferrer"
-                  >
-                    <Button
-                      onClick={(e) => {
-                        e.preventDefault();
+          <BlurText
+            text={headerData.smallIntro}
+            delay={150}
+            animateBy="words"
+            direction="top"
+            className="blurry-name landing--name"
+          />
 
-                        window.open(
-                          "https://drive.google.com/file/d/1W5XO6m-uPA11c-PuPYVJTAKOzh1n-3bK/view?usp=sharing",
-                          "_blank"
-                        );
-                      }}
-                      className={classes.resumeBtn}
-                    >
-                      Download CV
-                    </Button>
-                  </a>
-                )}
-                <NavLink
-                  to="/#contacts"
-                  smooth={true}
-                  spy="true"
-                  duration={2000}
+          <TypewriterText texts={headerData.title} />
+
+          <Fade bottom distance="20px">
+            <p className="landing--desc">{headerData.desciption}</p>
+
+            <div className="landing--buttons">
+              <NavLink to="/#contacts" smooth className="btn btn-primary">
+                Get in touch <HiArrowRight />
+              </NavLink>
+              {headerData.resumePdf && (
+                <a
+                  href={RESUME_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn btn-ghost"
                 >
-                  <Button className={classes.contactBtn}>Contact</Button>
-                </NavLink>
-              </div>
-            </Fade>
-          </div>
+                  <HiDownload /> Download CV
+                </a>
+              )}
+            </div>
+
+            <div className="landing--socials">
+              {socials.map(({ href, icon: Icon, label }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={label}
+                  className="landing--social"
+                >
+                  <Icon />
+                </a>
+              ))}
+            </div>
+          </Fade>
         </div>
+
+        <Fade right distance="30px">
+          <div className="landing--visual">
+            <div className="landing--ring" aria-hidden="true" />
+            <img src={proPic} alt={headerData.name} className="landing--img" />
+          </div>
+        </Fade>
       </div>
-    </div>
+    </section>
   );
 }
 

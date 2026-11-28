@@ -1,24 +1,17 @@
-import React,{useContext} from 'react';
-import Fade from 'react-reveal/Fade';
+import React from "react";
+import Fade from "react-reveal/Fade";
 
-import { ThemeContext } from '../../../contexts/ThemeContext';
+import "./SingleService.css";
 
-import './SingleService.css'
-
-
-function SingleService({id, title, icon}) {
-
-    const { theme } = useContext(ThemeContext);
-    return (
-        <Fade bottom>
-            <div key={id} className="single-service" style={{backgroundColor:theme.primary400}}>
-                <div className="service-content"  style={{color:theme.tertiary}}>
-                    <i className="service-icon">{icon}</i>
-                    <h4  style={{color:theme.tertiary}}>{title}</h4>  
-                </div>         
-            </div>
-        </Fade>
-    )
+function SingleService({ id, index = 0, title, icon }) {
+  return (
+    <Fade bottom distance="20px" delay={index * 80}>
+      <div key={id} className="single-service card">
+        <span className="service-icon">{icon}</span>
+        <h4>{title}</h4>
+      </div>
+    </Fade>
+  );
 }
 
-export default SingleService
+export default SingleService;

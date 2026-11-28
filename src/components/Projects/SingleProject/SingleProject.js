@@ -1,113 +1,65 @@
 import React from "react";
-import { makeStyles } from "@material-ui/core/styles";
-import { FaPlay, FaCode } from "react-icons/fa";
+import { FiExternalLink, FiGithub } from "react-icons/fi";
 import Fade from "react-reveal/Fade";
 
 import placeholder from "../../../assets/png/placeholder.png";
 import "./SingleProject.css";
 
-function SingleProject({ id, name, desc, tags, code, demo, image, theme }) {
-  const useStyles = makeStyles((t) => ({
-    iconBtn: {
-      display: "flex",
-      alignItems: "center",
-      justifyContent: "center",
-      width: 40,
-      height: 40,
-      borderRadius: 50,
-      border: `2px solid ${theme.tertiary}`,
-      color: theme.tertiary,
-      transition: "all 0.2s",
-      "&:hover": {
-        backgroundColor: theme.secondary,
-        color: theme.primary,
-        transform: "scale(1.1)",
-        border: `2px solid ${theme.secondary}`,
-      },
-    },
-    icon: {
-      fontSize: "1.1rem",
-      transition: "all 0.2s",
-      "&:hover": {},
-    },
-  }));
-
-  const classes = useStyles();
+function SingleProject({ id, name, desc, tags, code, demo, image }) {
+  const slug = name.replace(/\s+/g, "-").toLowerCase();
 
   return (
-    <Fade right>
-      <div
-        key={id}
-        className="singleProject"
-        style={{ backgroundColor: theme.primary400 }}
-      >
-        <div className="projectContent">
-          <h2
-            id={name.replace(" ", "-").toLowerCase()}
-            // style={{ color: theme.tertiary }}
-          >
+    <Fade bottom distance="20px">
+      <article key={id} className="singleProject card">
+        <a
+          className="project--media"
+          href={demo || code}
+          target="_blank"
+          rel="noreferrer"
+          tabIndex={-1}
+          aria-hidden="true"
+        >
+          <img src={image ? image : placeholder} alt="" loading="lazy" />
+        </a>
+
+        <div className="project--body">
+          <h3 id={slug} className="project--title">
             {name}
-          </h2>
-          <img src={image ? image : placeholder} alt={name} />
+          </h3>
+          <p className="project--desc">{desc}</p>
 
-          <p
-            className="project--desc"
-            style={{
-              background: theme.secondary,
-              color: theme.tertiary,
-            }}
-          >
-            {desc}
-          </p>
-          <div
-            className="project--lang"
-            style={{
-              background: theme.secondary,
-              color: theme.tertiary80,
-            }}
-          >
-            {tags.map((tag, index) => (
-              <>
-                <span key={index}>{tag}</span>
-                {index !== tags.length - 1 && <span> | </span>}
-              </>
+          <ul className="project--tags">
+            {tags.map((tag) => (
+              <li key={tag}>{tag}</li>
             ))}
-          </div>
+          </ul>
 
-          <div className="project--showcaseBtn">
-            <a
-              href={demo}
-              target="_blank"
-              rel="noreferrer"
-              className={classes.iconBtn}
-              aria-labelledby={`${name.replace(" ", "-").toLowerCase()} ${name
-                .replace(" ", "-")
-                .toLowerCase()}-demo`}
-            >
-              <FaPlay
-                id={`${name.replace(" ", "-").toLowerCase()}-demo`}
-                className={classes.icon}
-                aria-label="Demo"
-              />
-            </a>
-            <a
-              href={code}
-              target="_blank"
-              rel="noreferrer"
-              className={classes.iconBtn}
-              aria-labelledby={`${name.replace(" ", "-").toLowerCase()} ${name
-                .replace(" ", "-")
-                .toLowerCase()}-code`}
-            >
-              <FaCode
-                id={`${name.replace(" ", "-").toLowerCase()}-code`}
-                className={classes.icon}
-                aria-label="Code"
-              />
-            </a>
+          <div className="project--actions">
+            {demo && (
+              <a
+                href={demo}
+                target="_blank"
+                rel="noreferrer"
+                className="project--link project--link-primary"
+                aria-label={`${name} live demo`}
+              >
+                <FiExternalLink /> Live demo
+              </a>
+            )}
+            {code && (
+              <a
+                href={code}
+                target="_blank"
+                rel="noreferrer"
+                className="project--link"
+                aria-label={`${name} source code`}
+              >
+                <FiGithub /> Code
+              </a>
+            )}
           </div>
         </div>
-      </div>
+      </article>
     </Fade>
   );
 }

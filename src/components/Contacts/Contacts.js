@@ -1,22 +1,29 @@
-import React, { useContext, useState } from "react";
+import React, { useState } from "react";
 import { Snackbar, IconButton, SnackbarContent } from "@material-ui/core";
 import CloseIcon from "@material-ui/icons/Close";
 import isEmail from "validator/lib/isEmail";
-import { makeStyles } from "@material-ui/core/styles";
 import { FaTwitter, FaLinkedinIn, FaGithub, FaInstagram } from "react-icons/fa";
 import { SiLeetcode } from "react-icons/si";
 import { AiOutlineSend, AiOutlineCheckCircle } from "react-icons/ai";
 import { FiPhone, FiAtSign } from "react-icons/fi";
 import { HiOutlineLocationMarker } from "react-icons/hi";
 
-import { ThemeContext } from "../../contexts/ThemeContext";
-
 import { socialsData } from "../../data/socialsData";
 import { contactsData } from "../../data/contactsData";
 import "./Contacts.css";
-import emailjs from "@emailjs/browser";
 import BlurText from "../Common/BlurText";
 import { Fade } from "react-reveal";
+
+// Web3Forms public access key (safe to ship in client code)
+const WEB3FORMS_ACCESS_KEY = "59d7fc26-c20a-461c-af3e-dfb89d22fde5";
+
+const socials = [
+  { href: socialsData.linkedIn, icon: FaLinkedinIn, label: "LinkedIn" },
+  { href: socialsData.github, icon: FaGithub, label: "GitHub" },
+  { href: socialsData.twitter, icon: FaTwitter, label: "Twitter" },
+  { href: socialsData.leetcode, icon: SiLeetcode, label: "LeetCode" },
+  { href: socialsData.instagram, icon: FaInstagram, label: "Instagram" },
+].filter((s) => s.href);
 
 function Contacts() {
   const [open, setOpen] = useState(false);
@@ -26,9 +33,8 @@ function Contacts() {
   const [message, setMessage] = useState("");
 
   const [success, setSuccess] = useState(false);
+  const [loading, setLoading] = useState(false);
   const [errMsg, setErrMsg] = useState("");
-
-  const { theme } = useContext(ThemeContext);
 
   const handleClose = (event, reason) => {
     if (reason === "clickaway") {
@@ -38,108 +44,41 @@ function Contacts() {
     setOpen(false);
   };
 
-  const useStyles = makeStyles((t) => ({
-    input: {
-      border: `4px solid ${theme.primary80}`,
-      backgroundColor: `${theme.secondary}`,
-      color: `${theme.tertiary}`,
-      fontFamily: "var(--primaryFont)",
-      fontWeight: 500,
-      transition: "border 0.2s ease-in-out",
-      "&:focus": {
-        border: `4px solid ${theme.primary600}`,
-      },
-    },
-    message: {
-      border: `4px solid ${theme.primary80}`,
-      backgroundColor: `${theme.secondary}`,
-      color: `${theme.tertiary}`,
-      fontFamily: "var(--primaryFont)",
-      fontWeight: 500,
-      transition: "border 0.2s ease-in-out",
-      "&:focus": {
-        border: `4px solid ${theme.primary600}`,
-      },
-    },
-    label: {
-      backgroundColor: `${theme.secondary}`,
-      color: `${theme.primary}`,
-      fontFamily: "var(--primaryFont)",
-      fontWeight: 600,
-      fontSize: "0.9rem",
-      padding: "0 5px",
-      transform: "translate(25px,50%)",
-      display: "inline-flex",
-    },
-    socialIcon: {
-      width: "45px",
-      height: "45px",
-      borderRadius: "50%",
-      display: "flex",
-      alignItems: "center",
-      justifyContent: "center",
-      fontSize: "21px",
-      backgroundColor: theme.primary,
-      color: theme.secondary,
-      transition: "250ms ease-in-out",
-      "&:hover": {
-        transform: "scale(1.1)",
-        color: theme.secondary,
-        backgroundColor: theme.tertiary,
-      },
-    },
-    detailsIcon: {
-      backgroundColor: theme.primary,
-      color: theme.secondary,
-      borderRadius: "50%",
-      width: "45px",
-      height: "45px",
-      display: "flex",
-      alignItems: "center",
-      justifyContent: "center",
-      fontSize: "23px",
-      transition: "250ms ease-in-out",
-      flexShrink: 0,
-      "&:hover": {
-        transform: "scale(1.1)",
-        color: theme.secondary,
-        backgroundColor: theme.tertiary,
-      },
-    },
-    submitBtn: {
-      backgroundColor: theme.primary,
-      color: theme.secondary,
-      transition: "250ms ease-in-out",
-      "&:hover": {
-        transform: "scale(1.08)",
-        color: theme.secondary,
-        backgroundColor: theme.tertiary,
-      },
-    },
-  }));
-
-  const classes = useStyles();
-
   const handleContactForm = (e) => {
     e.preventDefault();
+    if (loading) return;
 
     if (name && email && message) {
       if (isEmail(email)) {
-        const responseData = {
-          from_name: name,
-          from_email: email,
-          message: message,
+        const payload = {
+          access_key: WEB3FORMS_ACCESS_KEY,
+          subject: `New message from ${name} via Portfolio`,
+          from_name: "Portfolio Contact Form",
+          name,
+          email,
+          replyto: email,
+          message,
         };
 
-        emailjs
-          .send(
-            `service_cuh4qm8`,
-            "template_spzglp3",
-            responseData,
-            "G1lyVyGCT3gXMAtpf",
-          )
-          .then((res) => {
-            console.log("success");
+        setLoading(true);
+        setSuccess(false);
+
+        // FormData keeps this a "simple" CORS request (no preflight)
+        const formData = new FormData();
+        Object.entries(payload).forEach(([key, value]) =>
+          formData.append(key, value)
+        );
+
+        fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { Accept: "application/json" },
+          body: formData,
+        })
+          .then(async (res) => {
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok || !data.success) {
+              throw new Error(data.message || `HTTP ${res.status}`);
+            }
             setSuccess(true);
             setErrMsg("");
 
@@ -147,7 +86,13 @@ function Contacts() {
             setEmail("");
             setMessage("");
             setOpen(false);
-          });
+          })
+          .catch((err) => {
+            console.error("Contact form send failed:", err.message);
+            setErrMsg("Couldn't send your message. Please try again.");
+            setOpen(true);
+          })
+          .finally(() => setLoading(false));
       } else {
         setErrMsg("Invalid email");
         setOpen(true);
@@ -159,266 +104,163 @@ function Contacts() {
   };
 
   return (
-    <div
-      className="contacts"
-      id="contacts"
-      style={{ backgroundColor: theme.secondary }}
-    >
-      <div className="contacts--container">
-        <BlurText
-          text={"Contacts"}
-          delay={400}
-          animateBy="words"
-          direction="top"
-          styles={{ color: theme.primary }}
-          // onAnimationComplete={handleAnimationComplete}
-          className="blurry-name"
-        />
-        {/* <h1 style={{ color: theme.primary }}>Contacts</h1> */}
-        <Fade right>
+    <section className="contacts section" id="contacts">
+      <div className="section-container">
+        <div className="section-header">
+          <span className="section-eyebrow">Get in touch</span>
+          <BlurText
+            text={"Let's work together"}
+            delay={120}
+            animateBy="words"
+            direction="top"
+            className="blurry-name"
+          />
+          <p className="section-lead">
+            Have a project in mind, a role to discuss, or just want to say hi?
+            My inbox is always open.
+          </p>
+        </div>
+
+        <Fade bottom distance="20px">
           <div className="contacts-body">
-            <div className="contacts-form">
-              <form onSubmit={handleContactForm}>
+            <form className="contacts-form card" onSubmit={handleContactForm}>
+              <div className="form-row">
                 <div className="input-container">
-                  <label htmlFor="Name" className={classes.label}>
-                    Name
-                  </label>
+                  <label htmlFor="contact-name">Name</label>
                   <input
+                    id="contact-name"
                     placeholder="John Doe"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     type="text"
                     name="Name"
-                    className={`form-input ${classes.input}`}
+                    className="form-input"
                   />
                 </div>
                 <div className="input-container">
-                  <label htmlFor="Email" className={classes.label}>
-                    Email
-                  </label>
+                  <label htmlFor="contact-email">Email</label>
                   <input
-                    placeholder="John@doe.com"
+                    id="contact-email"
+                    placeholder="john@doe.com"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     type="email"
                     name="Email"
-                    className={`form-input ${classes.input}`}
+                    className="form-input"
                   />
                 </div>
-                <div className="input-container">
-                  <label htmlFor="Message" className={classes.label}>
-                    Message
-                  </label>
-                  <textarea
-                    placeholder="Type your message...."
-                    value={message}
-                    onChange={(e) => setMessage(e.target.value)}
-                    type="text"
-                    name="Message"
-                    className={`form-message ${classes.message}`}
-                  />
-                </div>
-
-                <div className="submit-btn">
-                  <button type="submit" className={classes.submitBtn}>
-                    <p>{!success ? "Send" : "Sent"}</p>
-                    <div className="submit-icon">
-                      <AiOutlineSend
-                        className="send-icon"
-                        style={{
-                          animation: !success
-                            ? "initial"
-                            : "fly 0.8s linear both",
-                          position: success ? "absolute" : "initial",
-                        }}
-                      />
-                      <AiOutlineCheckCircle
-                        className="success-icon"
-                        style={{
-                          display: !success ? "none" : "inline-flex",
-                          opacity: !success ? "0" : "1",
-                        }}
-                      />
-                    </div>
-                  </button>
-                </div>
-              </form>
-              <Snackbar
-                anchorOrigin={{
-                  vertical: "top",
-                  horizontal: "center",
-                }}
-                open={open}
-                autoHideDuration={4000}
-                onClose={handleClose}
-              >
-                <SnackbarContent
-                  action={
-                    <React.Fragment>
-                      <IconButton
-                        size="small"
-                        aria-label="close"
-                        color="inherit"
-                        onClick={handleClose}
-                      >
-                        <CloseIcon fontSize="small" />
-                      </IconButton>
-                    </React.Fragment>
-                  }
-                  style={{
-                    backgroundColor: theme.primary,
-                    color: theme.secondary,
-                    fontFamily: "var(--primaryFont)",
-                  }}
-                  message={errMsg}
+              </div>
+              <div className="input-container">
+                <label htmlFor="contact-message">Message</label>
+                <textarea
+                  id="contact-message"
+                  placeholder="Tell me a bit about what you have in mind…"
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
+                  name="Message"
+                  className="form-input form-message"
                 />
-              </Snackbar>
-            </div>
+              </div>
+
+              <button
+                type="submit"
+                className="btn btn-primary submit-btn"
+                disabled={loading}
+                aria-busy={loading}
+              >
+                {loading ? (
+                  <>
+                    <span className="btn-spinner" aria-hidden="true" />
+                    Sending…
+                  </>
+                ) : success ? (
+                  <>
+                    Message sent <AiOutlineCheckCircle />
+                  </>
+                ) : (
+                  <>
+                    Send message <AiOutlineSend />
+                  </>
+                )}
+              </button>
+            </form>
 
             <div className="contacts-details">
               <a
                 href={`mailto:${contactsData.email}`}
-                className="personal-details"
+                className="personal-details card"
               >
-                <div className={classes.detailsIcon}>
+                <span className="details-icon">
                   <FiAtSign />
-                </div>
-                <p style={{ color: theme.tertiary }}>{contactsData.email}</p>
+                </span>
+                <span>
+                  <small>Email</small>
+                  <p>{contactsData.email}</p>
+                </span>
               </a>
               <a
                 href={`tel:${contactsData.phone}`}
-                className="personal-details"
+                className="personal-details card"
               >
-                <div className={classes.detailsIcon}>
+                <span className="details-icon">
                   <FiPhone />
-                </div>
-                <p style={{ color: theme.tertiary }}>{contactsData.phone}</p>
+                </span>
+                <span>
+                  <small>Phone</small>
+                  <p>{contactsData.phone}</p>
+                </span>
               </a>
-              <div className="personal-details">
-                <div className={classes.detailsIcon}>
+              <div className="personal-details card">
+                <span className="details-icon">
                   <HiOutlineLocationMarker />
-                </div>
-                <p style={{ color: theme.tertiary }}>{contactsData.address}</p>
+                </span>
+                <span>
+                  <small>Location</small>
+                  <p>{contactsData.address}</p>
+                </span>
               </div>
 
               <div className="socialmedia-icons">
-                {socialsData.linkedIn && (
+                {socials.map(({ href, icon: Icon, label }) => (
                   <a
-                    href={socialsData.linkedIn}
+                    key={label}
+                    href={href}
                     target="_blank"
                     rel="noreferrer"
-                    className={classes.socialIcon}
+                    aria-label={label}
+                    className="social-icon"
                   >
-                    <FaLinkedinIn aria-label="LinkedIn" />
+                    <Icon />
                   </a>
-                )}
-                {socialsData.github && (
-                  <a
-                    href={socialsData.github}
-                    target="_blank"
-                    rel="noreferrer"
-                    className={classes.socialIcon}
-                  >
-                    <FaGithub aria-label="GitHub" />
-                  </a>
-                )}
-                {socialsData.instagram && (
-                  <a
-                    href={socialsData.instagram}
-                    target="_blank"
-                    rel="noreferrer"
-                    className={classes.socialIcon}
-                  >
-                    <FaInstagram aria-label="Instagram" />
-                  </a>
-                )}
-                {socialsData.twitter && (
-                  <a
-                    href={socialsData.twitter}
-                    target="_blank"
-                    rel="noreferrer"
-                    className={classes.socialIcon}
-                  >
-                    <FaTwitter aria-label="Twitter" />
-                  </a>
-                )}
-                {socialsData.leetcode && (
-                  <a
-                    href={socialsData.leetcode}
-                    target="_blank"
-                    rel="noreferrer"
-                    className={classes.socialIcon}
-                  >
-                    <SiLeetcode aria-label="Twitter" />
-                  </a>
-                )}
-                {/* {socialsData.blogger && (
-                                <a
-                                    href={socialsData.blogger}
-                                    target='_blank'
-                                    rel='noreferrer'
-                                    className={classes.socialIcon}
-                                >
-                                    <FaBloggerB aria-label='Blogger' />
-                                </a>
-                            )} */}
-                {/* {socialsData.youtube && (
-                                <a
-                                    href={socialsData.youtube}
-                                    target='_blank'
-                                    rel='noreferrer'
-                                    className={classes.socialIcon}
-                                >
-                                    <FaYoutube aria-label='YouTube' />
-                                </a>
-                            )}
-                            {socialsData.reddit && (
-                                <a
-                                    href={socialsData.reddit}
-                                    target='_blank'
-                                    rel='noreferrer'
-                                    className={classes.socialIcon}
-                                >
-                                    <FaRedditAlien aria-label='Reddit' />
-                                </a>
-                            )}
-                            {socialsData.stackOverflow && (
-                                <a
-                                    href={socialsData.stackOverflow}
-                                    target='_blank'
-                                    rel='noreferrer'
-                                    className={classes.socialIcon}
-                                >
-                                    <FaStackOverflow aria-label='Stack Overflow' />
-                                </a>
-                            )}
-                            {socialsData.codepen && (
-                                <a
-                                    href={socialsData.codepen}
-                                    target='_blank'
-                                    rel='noreferrer'
-                                    className={classes.socialIcon}
-                                >
-                                    <FaCodepen aria-label='CodePen' />
-                                </a>
-                            )} */}
-                {/* {socialsData.gitlab && (
-                                <a
-                                    href={socialsData.gitlab}
-                                    target='_blank'
-                                    rel='noreferrer'
-                                    className={classes.socialIcon}
-                                >
-                                    <FaGitlab aria-label='GitLab' />
-                                </a>
-                            )} */}
+                ))}
               </div>
             </div>
           </div>
         </Fade>
+
+        <Snackbar
+          anchorOrigin={{ vertical: "top", horizontal: "center" }}
+          open={open}
+          autoHideDuration={4000}
+          onClose={handleClose}
+        >
+          <SnackbarContent
+            className="contacts-snackbar"
+            action={
+              <IconButton
+                size="small"
+                aria-label="close"
+                color="inherit"
+                onClick={handleClose}
+              >
+                <CloseIcon fontSize="small" />
+              </IconButton>
+            }
+            message={errMsg}
+          />
+        </Snackbar>
       </div>
-      <img src={theme.contactsimg} alt="contacts" className="contacts--img" />
-    </div>
+    </section>
   );
 }
 

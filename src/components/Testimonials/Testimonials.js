@@ -1,125 +1,94 @@
-import React, { useContext, useRef } from "react";
+import React, { useRef } from "react";
 
 import Slider from "react-slick";
 
-import { FaQuoteLeft, FaArrowRight, FaArrowLeft } from "react-icons/fa";
+import { FaQuoteLeft } from "react-icons/fa";
+import { HiArrowLeft, HiArrowRight } from "react-icons/hi";
 
-import { ThemeContext } from "../../contexts/ThemeContext";
 import { testimonialsData } from "../../data/testimonialsData";
+import { socialsData } from "../../data/socialsData";
+import BlurText from "../Common/BlurText";
 
 import "./Testimonials.css";
-import { socialsData } from "../../data/socialsData";
 
 function Testimonials() {
-  const { theme } = useContext(ThemeContext);
   const sliderRef = useRef();
 
   const settings = {
     dots: true,
     adaptiveHeight: true,
     infinite: true,
-    speed: 1200,
+    speed: 600,
     arrows: false,
     slidesToShow: 1,
     slidesToScroll: 1,
     autoplay: true,
-    margin: 3,
-    loop: true,
-    autoplaySpeed: 3000,
+    autoplaySpeed: 6000,
+    pauseOnHover: true,
     draggable: true,
     swipeToSlide: true,
     swipe: true,
   };
 
-  const gotoNext = () => {
-    sliderRef.current.slickNext();
-  };
-
-  const gotoPrev = () => {
-    sliderRef.current.slickPrev();
-  };
+  if (testimonialsData.length === 0) return null;
 
   return (
-    <>
-      {testimonialsData.length > 0 && (
-        <div
-          className="testimonials"
-          id="testimonials"
-          style={{ backgroundColor: theme.primary }}
-        >
-          <div className="testimonials--header">
-            <h1 style={{ color: theme.secondary }}>Recommendations</h1>
-          </div>
-          <div className="testimonials--body">
-            <FaQuoteLeft className="quote" style={{ color: theme.secondary }} />
-            <div
-              className="testimonials--slider"
-              style={{ backgroundColor: theme.primary }}
-            >
-              <Slider {...settings} ref={sliderRef}>
-                {testimonialsData.map((test) => (
-                  <div className="single--testimony" key={test.id}>
-                    <div className="testimonials--container">
-                      <div
-                        className="review--img"
-                        style={{
-                          backgroundColor: theme.secondary,
-                        }}
+    <section className="testimonials section" id="testimonials">
+      <div className="section-container">
+        <div className="section-header section-header--center">
+          <span className="section-eyebrow">Kind words</span>
+          <BlurText
+            text={"Recommendations"}
+            delay={120}
+            animateBy="words"
+            direction="top"
+            className="blurry-name"
+          />
+        </div>
+
+        <div className="testimonials--slider">
+          <Slider {...settings} ref={sliderRef}>
+            {testimonialsData.map((test) => (
+              <div className="single--testimony" key={test.id}>
+                <figure className="testimony-card card">
+                  <FaQuoteLeft className="testimony-quote" aria-hidden="true" />
+                  <blockquote>{test.text}</blockquote>
+                  <figcaption>
+                    <img src={test.image} alt="" />
+                    <div>
+                      <a
+                        href={socialsData.linkedInReccomend}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="testimony-name"
                       >
-                        <img src={test.image} alt={test.name} />
-                      </div>
-                      <div
-                        className="review--content"
-                        style={{
-                          backgroundColor: theme.secondary,
-                          color: theme.tertiary,
-                        }}
-                      >
-                        <p>{test.text}</p>
-                        <h1
-                          style={{ cursor: "pointer" }}
-                          onClick={() => {
-                            const newWindow = window.open(
-                              socialsData.linkedInReccomend,
-                              "_blank",
-                              "noopener,noreferrer"
-                            );
-                            if (newWindow) newWindow.opener = null;
-                          }}
-                        >
-                          {test.name}
-                        </h1>
-                        <h4>{test.title}</h4>
-                      </div>
+                        {test.name}
+                      </a>
+                      <span className="testimony-title">{test.title}</span>
                     </div>
-                  </div>
-                ))}
-              </Slider>
-              <button
-                className="prevBtn"
-                onClick={gotoPrev}
-                style={{ backgroundColor: theme.secondary }}
-              >
-                <FaArrowLeft
-                  style={{ color: theme.primary }}
-                  aria-label="Previous testimonial"
-                />
-              </button>
-              <button
-                className="nextBtn"
-                onClick={gotoNext}
-                style={{ backgroundColor: theme.secondary }}
-              >
-                <FaArrowRight
-                  style={{ color: theme.primary }}
-                  aria-label="Next testimonial"
-                />
-              </button>
-            </div>
+                  </figcaption>
+                </figure>
+              </div>
+            ))}
+          </Slider>
+
+          <div className="testimonials--controls">
+            <button
+              onClick={() => sliderRef.current.slickPrev()}
+              aria-label="Previous recommendation"
+            >
+              <HiArrowLeft />
+            </button>
+            <button
+              onClick={() => sliderRef.current.slickNext()}
+              aria-label="Next recommendation"
+            >
+              <HiArrowRight />
+            </button>
           </div>
         </div>
-      )}
-    </>
+      </div>
+    </section>
   );
 }
 

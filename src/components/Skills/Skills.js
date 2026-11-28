@@ -1,73 +1,59 @@
-import React, { useContext } from "react";
+import React from "react";
 
 import "./Skills.css";
 
-import { ThemeContext } from "../../contexts/ThemeContext";
 import { skillsData } from "../../data/skillsData";
 import { skillsImage } from "../../utils/skillsImage";
 import BlurText from "../Common/BlurText";
 import { Fade } from "react-reveal";
 
+// Logos that are black and disappear on a dark background
+const darkLogos = ["Next JS"];
+
 function Skills() {
-  const { theme } = useContext(ThemeContext);
-
-  const skillBoxStyle = {
-    backgroundColor: theme.secondary,
-    boxShadow: `0px 0px 30px ${theme.primary30}`,
-  };
-
   return (
-    <div
-      id="skills"
-      className="skills"
-      style={{ backgroundColor: theme.secondary }}
-    >
-      <div className="skillsHeader">
-        <BlurText
-          text={"Skills"}
-          delay={400}
-          animateBy="words"
-          direction="top"
-          styles={{ color: theme.primary }}
-          // onAnimationComplete={handleAnimationComplete}
-          className="blurry-name"
-        />
-        {/* <h2 style={{ color: theme.primary }}>Skills</h2> */}
-      </div>
-      <div className="skillsContainer">
-        <div className="skill--scroll">
-          {/* scroll animation */}
-          {/* <Marquee
-            gradient={false}
-            speed={80}
-            pauseOnHover={true}
-            pauseOnClick={true}
-            delay={0}
-            play={true}
-            direction="left"
-            flexWrap="wrap"
-          >
-            {skillsData.map((skill, id) => (
-              <div className="skill--box" key={id} style={skillBoxStyle}>
-                <img src={skillsImage(skill)} alt={skill} />
-                <h3 style={{ color: theme.tertiary }}>{skill}</h3>
-              </div>
-            ))}
-          </Marquee> */}
-
-          <div className="skill-flex-container">
-            {skillsData.map((skill, id) => (
-          <Fade left>
-              <div className="skill--box" key={id} style={skillBoxStyle}>
-                <img src={skillsImage(skill)} alt={skill} />
-                <h3 style={{ color: theme.tertiary }}>{skill}</h3>
-              </div>
-            </Fade>
-            ))}
-          </div>
+    <section id="skills" className="skills section">
+      <div className="section-container">
+        <div className="section-header section-header--center">
+          <span className="section-eyebrow">Toolbox</span>
+          <BlurText
+            text={"Skills"}
+            delay={120}
+            animateBy="words"
+            direction="top"
+            className="blurry-name"
+          />
+          <p className="section-lead">
+            Technologies and tools I use to design, build and ship products.
+          </p>
         </div>
+
+        <Fade bottom distance="20px" cascade duration={600}>
+          <div className="skills-grid">
+            {skillsData.map((skill) => {
+              const icon = skillsImage(skill);
+              return (
+                <div className="skill--box" key={skill}>
+                  {icon ? (
+                    <img
+                      src={icon}
+                      alt=""
+                      loading="lazy"
+                      className={darkLogos.includes(skill) ? "skill--invert" : ""}
+                    />
+                  ) : (
+                    <span className="skill--fallback" aria-hidden="true">
+                      {skill.charAt(0)}
+                    </span>
+                  )}
+                  <span>{skill}</span>
+                </div>
+              );
+            })}
+          </div>
+        </Fade>
       </div>
-    </div>
+    </section>
   );
 }
 

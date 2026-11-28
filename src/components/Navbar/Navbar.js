@@ -1,15 +1,17 @@
-import React, { useContext, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import { NavHashLink as NavLink } from "react-router-hash-link";
-import Fade from "react-reveal/Fade";
 import { IoMenuSharp, IoHomeSharp } from "react-icons/io5";
 import { HiDocumentText } from "react-icons/hi";
 import { GiAchievement } from "react-icons/gi";
 import { BsFillGearFill } from "react-icons/bs";
-import { MdWork } from "react-icons/md";
-import { MdPhone } from "react-icons/md";
-import { FaTools } from "react-icons/fa";
-import { FaUser, FaUserGraduate } from "react-icons/fa";
-import { makeStyles } from "@material-ui/core/styles";
+import { MdWork, MdPhone } from "react-icons/md";
+import {
+  FaTools,
+  FaUser,
+  FaUserGraduate,
+  FaHandsHelping,
+  FaQuoteLeft,
+} from "react-icons/fa";
 import Drawer from "@material-ui/core/Drawer";
 import CloseIcon from "@material-ui/icons/Close";
 
@@ -17,10 +19,44 @@ import "./Navbar.css";
 import { headerData } from "../../data/headerData";
 import { ThemeContext } from "../../contexts/ThemeContext";
 
+export const RESUME_URL =
+  "https://drive.google.com/file/d/1fFcWFe2GWWzNBL-EQdzvCd-8EuJ1IdHM/view?usp=sharing";
+
+// Shown inline on desktop
+const primaryLinks = [
+  { to: "/#about", label: "About" },
+  { to: "/#experience", label: "Experience" },
+  { to: "/#projects", label: "Projects" },
+  { to: "/#skills", label: "Skills" },
+  { to: "/#achievement", label: "Achievements" },
+];
+
+// Shown in the mobile drawer
+const drawerLinks = [
+  { to: "/", label: "Home", icon: IoHomeSharp },
+  { to: "/#about", label: "About", icon: FaUser },
+  { to: "/#services", label: "Services", icon: FaHandsHelping },
+  { to: "/#skills", label: "Skills", icon: FaTools },
+  { to: "/#experience", label: "Experience", icon: MdWork },
+  { to: "/#testimonials", label: "Recommendations", icon: FaQuoteLeft },
+  { to: "/#achievement", label: "Achievements", icon: GiAchievement },
+  { to: "/#projects", label: "Projects", icon: BsFillGearFill },
+  { to: "/#education", label: "Education", icon: FaUserGraduate },
+  { to: "/#contacts", label: "Contact", icon: MdPhone },
+];
+
 function Navbar() {
-  const { theme, setHandleDrawer } = useContext(ThemeContext);
+  const { setHandleDrawer } = useContext(ThemeContext);
 
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 20);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   const handleDrawerOpen = () => {
     setOpen(true);
@@ -32,309 +68,85 @@ function Navbar() {
     setHandleDrawer();
   };
 
-  const useStyles = makeStyles((t) => ({
-    navMenu: {
-      fontSize: "2.5rem",
-      color: theme.tertiary,
-      cursor: "pointer",
-      transform: "translateY(-10px)",
-      transition: "color 0.3s",
-      "&:hover": {
-        color: theme.primary,
-      },
-      [t.breakpoints.down("sm")]: {
-        fontSize: "2.5rem",
-      },
-      [t.breakpoints.down("xs")]: {
-        fontSize: "2rem",
-      },
-    },
-    MuiDrawer: {
-      padding: "0em 1.8em",
-      width: "14em",
-      fontFamily: " var(--primaryFont)",
-      fontStyle: " normal",
-      fontWeight: " normal",
-      fontSize: " 24px",
-      background: theme.secondary,
-      overflow: "hidden",
-      borderTopRightRadius: "40px",
-      borderBottomRightRadius: "40px",
-      [t.breakpoints.down("sm")]: {
-        width: "12em",
-      },
-    },
-    closebtnIcon: {
-      fontSize: "2rem",
-      fontWeight: "bold",
-      cursor: "pointer",
-      color: theme.primary,
-      position: "absolute",
-      right: 40,
-      top: 40,
-      transition: "color 0.2s",
-      "&:hover": {
-        color: theme.tertiary,
-      },
-      [t.breakpoints.down("sm")]: {
-        right: 20,
-        top: 20,
-      },
-    },
-    drawerItem: {
-      margin: "2rem auto",
-      borderRadius: "78.8418px",
-      background: theme.secondary,
-      color: theme.primary,
-      width: "85%",
-      height: "60px",
-      display: "flex",
-      alignItems: "center",
-      justifyContent: "space-evenly",
-      boxSizing: "border-box",
-      border: "2px solid",
-      borderColor: theme.primary,
-      transition: "background-color 0.2s, color 0.2s",
-      "&:hover": {
-        background: theme.primary,
-        color: theme.secondary,
-      },
-      [t.breakpoints.down("sm")]: {
-        width: "100%",
-        padding: "0 25px",
-        height: "55px",
-      },
-    },
-    drawerLinks: {
-      fontFamily: "var(--primaryFont)",
-      width: "50%",
-      fontSize: "1.3rem",
-      fontWeight: 600,
-      [t.breakpoints.down("sm")]: {
-        fontSize: "1.125rem",
-      },
-    },
-    drawerIcon: {
-      fontSize: "1.6rem",
-      [t.breakpoints.down("sm")]: {
-        fontSize: "1.385rem",
-      },
-    },
-  }));
-
-  const classes = useStyles();
-
-  const shortname = (name) => {
-    if (name.length > 12) {
-      return name.split(" ")[0];
-    } else {
-      return name;
-    }
-  };
+  const shortname = (name) =>
+    name.length > 12 ? name.split(" ")[0] : name;
 
   return (
-    <div className="navbar">
+    <header className={`navbar ${scrolled ? "navbar--scrolled" : ""}`}>
       <div className="navbar--container">
-        <h1 style={{ color: theme.secondary }}>{shortname(headerData.name)}</h1>
+        <NavLink to="/" smooth className="navbar--logo">
+          {shortname(headerData.name)}
+        </NavLink>
 
-        <IoMenuSharp
-          className={classes.navMenu}
-          onClick={handleDrawerOpen}
-          aria-label="Menu"
-        />
+        <nav className="navbar--links" aria-label="Primary">
+          {primaryLinks.map((link) => (
+            <NavLink key={link.to} to={link.to} smooth>
+              {link.label}
+            </NavLink>
+          ))}
+        </nav>
+
+        <div className="navbar--actions">
+          <a
+            href={RESUME_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="navbar--resume"
+          >
+            Resume
+          </a>
+          <NavLink to="/#contacts" smooth className="btn btn-primary navbar--cta">
+            Let's talk
+          </NavLink>
+          <button
+            className="navbar--menu"
+            onClick={handleDrawerOpen}
+            aria-label="Open menu"
+          >
+            <IoMenuSharp />
+          </button>
+        </div>
       </div>
+
       <Drawer
         variant="temporary"
-        onClose={(event, reason) => {
-          if (reason !== "backdropClick") {
-            handleDrawerClose();
-          } else if (reason !== "escapeKeyDown") {
-            handleDrawerClose();
-          }
-        }}
-        anchor="left"
+        onClose={handleDrawerClose}
+        anchor="right"
         open={open}
-        classes={{ paper: classes.MuiDrawer }}
+        classes={{ paper: "navbar--drawer" }}
         className="drawer"
         disableScrollLock={true}
       >
-        <div className="div-closebtn">
-          <CloseIcon
+        <div className="drawer--header">
+          <span className="navbar--logo">{shortname(headerData.name)}</span>
+          <button
+            className="drawer--close"
             onClick={handleDrawerClose}
-            onKeyDown={(e) => {
-              if (e.key === " " || e.key === "Enter") {
-                e.preventDefault();
-                handleDrawerClose();
-              }
-            }}
-            className={classes.closebtnIcon}
-            role="button"
-            tabIndex="0"
-            aria-label="Close"
-          />
+            aria-label="Close menu"
+          >
+            <CloseIcon />
+          </button>
         </div>
-        <br />
 
-        <div className="navLink-scroll" onClick={handleDrawerClose}>
-          <div className="navLink--container">
-            <Fade left>
-              <NavLink to="/" smooth={true} spy="true" duration={2000}>
-                <div className={classes.drawerItem}>
-                  <IoHomeSharp className={classes.drawerIcon} />
-                  <span className={classes.drawerLinks}>Home</span>
-                </div>
-              </NavLink>
-            </Fade>
-
-            <Fade left>
-              <NavLink to="/#about" smooth={true} spy="true" duration={2000}>
-                <div className={classes.drawerItem}>
-                  <FaUser className={classes.drawerIcon} />
-                  <span className={classes.drawerLinks}>About</span>
-                </div>
-              </NavLink>
-            </Fade>
-
-            <Fade left>
-              <NavLink
-                to="/#education"
-                smooth={true}
-                spy="true"
-                duration={2000}
-              >
-                <div className={classes.drawerItem}>
-                  <FaUserGraduate className={classes.drawerIcon} />
-                  <span className={classes.drawerLinks}>Education</span>
-                </div>
-              </NavLink>
-            </Fade>
-
-            <Fade left>
-              <NavLink to="/#skills" smooth={true} spy="true" duration={2000}>
-                <div className={classes.drawerItem}>
-                  <FaTools className={classes.drawerIcon} />
-                  <span className={classes.drawerLinks}>Skills</span>
-                </div>
-              </NavLink>
-            </Fade>
-
-            <Fade left>
-              <NavLink to="/#resume" smooth={true} spy="true" duration={2000}>
-                <div className={classes.drawerItem}>
-                  <HiDocumentText className={classes.drawerIcon} />
-                  <span
-                    type="button"
-                    onClick={(e) => {
-                      e.preventDefault();
-
-                      window.open(
-                        "https://drive.google.com/file/d/1W5XO6m-uPA11c-PuPYVJTAKOzh1n-3bK/view?usp=sharing",
-                        "_blank"
-                      );
-                    }}
-                    className={classes.drawerLinks}
-                  >
-                    Resume
-                  </span>
-                </div>
-              </NavLink>
-            </Fade>
-
-            <Fade left>
-              <NavLink
-                to="/#experience"
-                smooth={true}
-                spy="true"
-                duration={2000}
-              >
-                <div className={classes.drawerItem}>
-                  <MdWork className={classes.drawerIcon} />
-                  <span className={classes.drawerLinks}>Experience</span>
-                </div>
-              </NavLink>
-            </Fade>
-
-            <Fade left>
-              <NavLink to="/#projects" smooth={true} spy="true" duration={2000}>
-                <div className={classes.drawerItem}>
-                  <BsFillGearFill className={classes.drawerIcon} />
-                  <span className={classes.drawerLinks}>Projects</span>
-                </div>
-              </NavLink>
-            </Fade>
-
-            <Fade left>
-              <NavLink
-                to="/#achievement"
-                smooth={true}
-                spy="true"
-                duration={2000}
-              >
-                <div className={classes.drawerItem}>
-                  <GiAchievement className={classes.drawerIcon} />
-                  <span className={classes.drawerLinks}>Winnings</span>
-                </div>
-              </NavLink>
-            </Fade>
-
-            <Fade left>
-              <NavLink
-                to="/#services"
-                smooth={true}
-                spy="true"
-                duration={2000}
-              >
-                <div className={classes.drawerItem}>
-                  <GiAchievement className={classes.drawerIcon} />
-                  <span className={classes.drawerLinks}>Services</span>
-                </div>
-              </NavLink>
-            </Fade>
-
-            <Fade left>
-              <NavLink
-                to="/#testimonials"
-                smooth={true}
-                spy="true"
-                duration={2000}
-              >
-                <div className={classes.drawerItem}>
-                  <GiAchievement className={classes.drawerIcon} />
-                  <span className={classes.drawerLinks}>Testimonial</span>
-                </div>
-              </NavLink>
-            </Fade>
-
-            {/* <Fade left>
-                            <NavLink
-                                to='/#blog'
-                                smooth={true}
-                                spy='true'
-                                duration={2000}
-                            >
-                                <div className={classes.drawerItem}>
-                                    <FaFolderOpen
-                                        className={classes.drawerIcon}
-                                    />
-                                    <span className={classes.drawerLinks}>
-                                        Blog
-                                    </span>
-                                </div>
-                            </NavLink>
-                        </Fade> */}
-
-            <Fade left>
-              <NavLink to="/#contacts" smooth={true} spy="true" duration={2000}>
-                <div className={classes.drawerItem}>
-                  <MdPhone className={classes.drawerIcon} />
-                  <span className={classes.drawerLinks}>Contact</span>
-                </div>
-              </NavLink>
-            </Fade>
-          </div>
-        </div>
+        <nav className="drawer--links" onClick={handleDrawerClose}>
+          {drawerLinks.map(({ to, label, icon: Icon }) => (
+            <NavLink key={to} to={to} smooth className="drawer--item">
+              <Icon className="drawer--icon" />
+              <span>{label}</span>
+            </NavLink>
+          ))}
+          <a
+            href={RESUME_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="drawer--item"
+          >
+            <HiDocumentText className="drawer--icon" />
+            <span>Resume</span>
+          </a>
+        </nav>
       </Drawer>
-    </div>
+    </header>
   );
 }
 
