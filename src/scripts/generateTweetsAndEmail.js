@@ -1,8 +1,8 @@
 import emailjs from "@emailjs/browser";
 import { prompt } from "../data/generateTweetPrompt";
-const { GoogleGenerativeAI } = require("@google/generative-ai");
+import { GoogleGenerativeAI } from "@google/generative-ai";
 
-const genAi = new GoogleGenerativeAI(process.env.REACT_APP_GEMINI_API_KEY);
+const genAi = new GoogleGenerativeAI(import.meta.env.REACT_APP_GEMINI_API_KEY);
 const GeminiClient = genAi.getGenerativeModel({ model: "gemini-1.5-flash" });
 
 class GeminiService {

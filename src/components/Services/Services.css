@@ -3,3 +3,49 @@
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 1.25rem;
 }
+
+/* Freelance call-to-action */
+.services-cta {
+  margin-top: 1.5rem;
+  padding: clamp(1.5rem, 3vw, 2rem) clamp(1.5rem, 3vw, 2.25rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  background:
+    radial-gradient(120% 140% at 100% 0%, var(--accent-soft), transparent 60%),
+    var(--surface);
+  border-color: var(--accent-border);
+}
+
+.services-cta:hover {
+  box-shadow: none;
+}
+
+.services-cta h3 {
+  font-family: var(--displayFont);
+  font-size: clamp(1.2rem, 2.2vw, 1.45rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  margin-bottom: 0.4rem;
+}
+
+.services-cta p {
+  font-family: var(--primaryFont);
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--muted);
+  max-width: 60ch;
+}
+
+.services-cta .btn {
+  flex-shrink: 0;
+}
+
+@media (max-width: 700px) {
+  .services-cta {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

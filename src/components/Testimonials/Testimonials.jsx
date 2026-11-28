@@ -1,6 +1,9 @@
 import React, { useRef } from "react";
 
-import Slider from "react-slick";
+import SlickSlider from "react-slick";
+
+// react-slick is CommonJS; under Vite the default export can arrive wrapped
+const Slider = SlickSlider.default || SlickSlider;
 
 import { FaQuoteLeft } from "react-icons/fa";
 import { HiArrowLeft, HiArrowRight } from "react-icons/hi";

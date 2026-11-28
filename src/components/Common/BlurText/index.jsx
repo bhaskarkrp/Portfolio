@@ -1,8 +1,9 @@
-import { useRef, useEffect, useState } from "react";
+import { memo, useRef, useEffect, useState } from "react";
 import { useSprings, animated } from "react-spring";
 
 const BlurText = ({
   text = "",
+  as: Tag = "h2", // semantic heading level
   delay = 200,
   className = "",
   styles={},
@@ -85,7 +86,7 @@ const BlurText = ({
   );
 
   return (
-    <p ref={ref} style={{ ...styles }} className={`blur-text ${className}`}>
+    <Tag ref={ref} style={{ ...styles }} className={`blur-text ${className}`}>
       {springs.map((props, index) => (
         <animated.span
           key={index}
@@ -100,8 +101,10 @@ const BlurText = ({
           {animateBy === "words" && index < elements.length - 1 && " "}
         </animated.span>
       ))}
-    </p>
+    </Tag>
   );
 };
 
-export default BlurText;
+// Memoized: a parent re-render (e.g. theme toggle) would otherwise
+// restart the blur-in animation
+export default memo(BlurText);

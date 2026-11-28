@@ -79,8 +79,9 @@
   font-size: 0.9rem;
 }
 
+.navbar--icon-btn,
 .navbar--menu {
-  display: none;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 42px;
@@ -94,6 +95,7 @@
   transition: border-color 0.2s, color 0.2s;
 }
 
+.navbar--icon-btn:hover,
 .navbar--menu:hover {
   border-color: var(--accent);
   color: var(--accent);
@@ -172,6 +174,10 @@
 
 .drawer--item:hover .drawer--icon {
   color: var(--accent);
+}
+
+.navbar--menu {
+  display: none;
 }
 
 @media (max-width: 980px) {

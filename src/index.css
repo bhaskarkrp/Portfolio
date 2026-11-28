@@ -15,6 +15,7 @@
   --accent: #f5b841;
   --accent-soft: rgba(245, 184, 65, 0.12);
   --accent-border: rgba(245, 184, 65, 0.35);
+  --on-accent: #0b0d12;
   --bg: #0b0d12;
   --surface: #12151c;
   --surface-2: #181c25;
@@ -62,7 +63,7 @@ a {
 
 ::selection {
   background: var(--accent);
-  color: #0b0d12;
+  color: var(--on-accent);
 }
 
 :focus-visible {
@@ -183,7 +184,7 @@ img {
 
 .btn-primary {
   background: var(--accent);
-  color: #0b0d12;
+  color: var(--on-accent);
   box-shadow: 0 6px 24px var(--accent-soft);
 }
 

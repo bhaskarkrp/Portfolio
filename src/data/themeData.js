@@ -19,7 +19,9 @@ import {
 } from "../theme/theme";
 
 export const themeData = {
+  // Dark and light variants used by the theme toggle
   theme: yellowThemeDark,
+  lightTheme: yellowThemeLight,
 };
 
 // Choose theme from above

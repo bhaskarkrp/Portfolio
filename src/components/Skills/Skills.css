@@ -31,7 +31,7 @@
   transition: transform 0.3s var(--ease);
 }
 
-.skill--box > img.skill--invert {
+[data-theme="dark"] .skill--box > img.skill--invert {
   filter: invert(1) brightness(1.1);
 }
 

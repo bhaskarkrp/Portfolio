@@ -2,12 +2,11 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <link rel="icon" href="%PUBLIC_URL%/profile_prof.png" />
+    <link rel="icon" href="/profile_prof.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#000000" />
-    <meta name="description" content="Bhaskar Kumar Portfolio || Software Engineer" />
-    <link rel="apple-touch-icon" href="%PUBLIC_URL%/profile_prof.png" />
-    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+    <meta name="theme-color" content="#0b0d12" />
+    <link rel="apple-touch-icon" href="/profile_prof.png" />
+    <link rel="manifest" href="/manifest.json" />
     
     <link rel="canonical" href="https://bhaskarkumar.vercel.app/" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
@@ -15,7 +14,9 @@
     <meta name="bingbot" content="index, follow" />
 
     <meta name="description" content="Bhaskar Kumar - Frontend Engineer specializing in React.js, Next.js, TypeScript with 3+ years of experience. Portfolio showcasing web development projects. Connect on LinkedIn and Twitter." />
-    <meta property="og:image" content="https://bhaskarkumar.vercel.app/static/media/profile_prof.0a8d7fb6.png">
+    <meta property="og:image" content="https://bhaskarkumar.vercel.app/og-image.jpg">
+    <meta property="og:image:alt" content="Bhaskar Kumar - Frontend Engineer">
+    <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="keywords" content="Bhaskar Kumar, Bhaskar Kumar Panjiyar, Frontend Engineer, React Developer, Next.js Developer, TypeScript, JavaScript, Web Developer, Software Engineer, MERN Stack, bhaskarkrp, bhaskar portfolio, hire frontend developer" />
@@ -32,7 +33,7 @@
     <meta itemprop="name" content="Bhaskar Kumar - Frontend Engineer"/>
     <meta itemprop="url" content="https://bhaskarkumar.vercel.app"/>
     <meta itemprop="description" content="Frontend Engineer specializing in React.js, Next.js, and TypeScript with 3+ years of professional experience building high-performance web applications."/>
-    <meta itemprop="image" content="https://bhaskarkumar.vercel.app/static/media/profile_prof.0a8d7fb6.png"/>
+    <meta itemprop="image" content="https://bhaskarkumar.vercel.app/og-image.jpg"/>
 
     <meta name="twitter:card" content="summary_large_image"/>
     <meta name="twitter:site" content="@BhaskarPanjiyar"/>
@@ -40,7 +41,7 @@
     <meta name="twitter:url" content="https://bhaskarkumar.vercel.app"/>
     <meta name="twitter:title" content="Bhaskar Kumar - Frontend Engineer | React.js & Next.js Developer">
     <meta name="twitter:description" content="Frontend Engineer with 3+ years of experience in React.js, Next.js, TypeScript. View my portfolio and connect with me.">
-    <meta name="twitter:image" content="https://bhaskarkumar.vercel.app/static/media/profile_prof.0a8d7fb6.png">
+    <meta name="twitter:image" content="https://bhaskarkumar.vercel.app/og-image.jpg">
 
     <script type="application/ld+json">
     {
@@ -54,7 +55,7 @@
           "url": "https://bhaskarkumar.vercel.app",
           "image": {
             "@type": "ImageObject",
-            "url": "https://bhaskarkumar.vercel.app/static/media/profile_prof.0a8d7fb6.png",
+            "url": "https://bhaskarkumar.vercel.app/og-image.jpg",
             "caption": "Bhaskar Kumar - Frontend Engineer"
           },
           "jobTitle": "Frontend Engineer",
@@ -139,7 +140,7 @@
           },
           "primaryImageOfPage": {
             "@type": "ImageObject",
-            "url": "https://bhaskarkumar.vercel.app/static/media/profile_prof.0a8d7fb6.png"
+            "url": "https://bhaskarkumar.vercel.app/og-image.jpg"
           },
           "datePublished": "2023-01-01",
           "dateModified": "2025-12-13",
@@ -172,10 +173,63 @@
     </script>
 
     <title>Bhaskar Kumar - Frontend Engineer | React.js, Next.js Developer Portfolio</title>
+
+    <style>
+      .seo-fallback { max-width: 720px; margin: 0 auto; padding: 6rem 1.5rem; font-family: system-ui, sans-serif; line-height: 1.6; color: #9aa3b2; }
+      .seo-fallback h1, .seo-fallback h2 { color: #e8eaed; }
+    </style>
+
+    <!-- Apply saved light/dark theme before first paint to avoid a flash -->
+    <script>
+      (function () {
+        try {
+          var mode = localStorage.getItem("theme-mode");
+          if (!mode) {
+            mode = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+          }
+          var root = document.documentElement;
+          root.dataset.theme = mode;
+          root.style.colorScheme = mode;
+          if (mode === "light") {
+            root.style.setProperty("--bg", "#f7f7f5");
+            root.style.setProperty("--text", "#16181d");
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <noscript>You need to enable JavaScript to run this app.</noscript>
-    <div id="root"></div>
-
+    <div id="root">
+      <!--
+        Static content for search engines and link-preview crawlers.
+        React replaces everything inside #root once the app loads.
+      -->
+      <main class="seo-fallback">
+        <h1>Bhaskar Kumar (Bhaskar Kumar Panjiyar)</h1>
+        <p><strong>Frontend Engineer</strong> (Software Engineer 2 at Nike), specialising in React.js, Next.js and TypeScript, based in Bangalore, India.</p>
+        <p>A results-driven Frontend Engineer with 4+ years of experience building high-performance web applications using JavaScript, TypeScript, React.js and Next.js.</p>
+        <h2>Experience</h2>
+        <ul>
+          <li>Software Engineer 2, Nike (Aug 2025 - Present)</li>
+          <li>Software Engineer, InspironLabs (Feb 2023 - Aug 2025)</li>
+          <li>Software Engineer, Snapdeal (May 2022 - Feb 2023)</li>
+        </ul>
+        <h2>Services</h2>
+        <p>Freelance web development, MVP and SaaS development, Figma to code, SEO and website revamps, React and Next.js development, frontend architecture, performance optimization, mentoring and code reviews.</p>
+        <h2>Projects</h2>
+        <p>Recruiter Email Generator, Event Calendar, TikTok clone, PromptPedia, IKEA clone, Travel website and more. <a href="/projects">See all projects</a>.</p>
+        <h2>Education</h2>
+        <p>B.Tech in Electronics and Communication Engineering, B. P. Poddar Institute of Management and Technology, Kolkata.</p>
+        <h2>Contact</h2>
+        <p>
+          <a href="https://www.linkedin.com/in/bhaskarkumarpanjiyar/">LinkedIn</a> ·
+          <a href="https://github.com/bhaskarkrp">GitHub</a> ·
+          <a href="https://twitter.com/BhaskarPanjiyar">Twitter</a> ·
+          <a href="https://leetcode.com/bhaskarkumar0022/">LeetCode</a>
+        </p>
+      </main>
+    </div>
+    <script type="module" src="/src/index.jsx"></script>
   </body>
 </html>

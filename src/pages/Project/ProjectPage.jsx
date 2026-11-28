@@ -6,7 +6,7 @@ import { FiSearch } from "react-icons/fi";
 
 import "./ProjectPage.css";
 import "../../components/Projects/Projects.css";
-import { SingleProject } from "../../components";
+import SingleProject from "../../components/Projects/SingleProject/SingleProject";
 import { ThemeContext } from "../../contexts/ThemeContext";
 import { projectsData } from "../../data/projectsData";
 import { headerData } from "../../data/headerData";

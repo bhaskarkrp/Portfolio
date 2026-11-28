@@ -34,10 +34,10 @@ const TypewriterText = ({ texts = [] }) => {
 
   return (
     <div className="typewriter">
-      <h2 className="typewriter--text" style={{ color: theme.primary }}>
+      <p className="typewriter--text" style={{ color: theme.primary }}>
         {displayedText}
         <span className="typewriter--cursor" aria-hidden="true" />
-      </h2>
+      </p>
     </div>
   );
 };

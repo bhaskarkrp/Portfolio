@@ -1,6 +1,6 @@
 import React, { useContext, useEffect, useState } from "react";
 import { NavHashLink as NavLink } from "react-router-hash-link";
-import { IoMenuSharp, IoHomeSharp } from "react-icons/io5";
+import { IoMenuSharp, IoHomeSharp, IoMoonOutline, IoSunnyOutline } from "react-icons/io5";
 import { HiDocumentText } from "react-icons/hi";
 import { GiAchievement } from "react-icons/gi";
 import { BsFillGearFill } from "react-icons/bs";
@@ -46,7 +46,7 @@ const drawerLinks = [
 ];
 
 function Navbar() {
-  const { setHandleDrawer } = useContext(ThemeContext);
+  const { setHandleDrawer, mode, toggleTheme } = useContext(ThemeContext);
 
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -95,6 +95,14 @@ function Navbar() {
           >
             Resume
           </a>
+          <button
+            className="navbar--icon-btn"
+            onClick={toggleTheme}
+            aria-label={`Switch to ${mode === "dark" ? "light" : "dark"} mode`}
+            title={`Switch to ${mode === "dark" ? "light" : "dark"} mode`}
+          >
+            {mode === "dark" ? <IoSunnyOutline /> : <IoMoonOutline />}
+          </button>
           <NavLink to="/#contacts" smooth className="btn btn-primary navbar--cta">
             Let's talk
           </NavLink>

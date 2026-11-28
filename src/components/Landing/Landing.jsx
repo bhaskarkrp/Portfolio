@@ -36,6 +36,7 @@ function Landing() {
           </span>
 
           <BlurText
+            as="h1"
             text={headerData.smallIntro}
             delay={150}
             animateBy="words"

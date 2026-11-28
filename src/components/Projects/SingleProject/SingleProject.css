@@ -111,5 +111,5 @@
 
 .project--link-primary:hover {
   background: var(--accent);
-  color: #0b0d12;
+  color: var(--on-accent);
 }

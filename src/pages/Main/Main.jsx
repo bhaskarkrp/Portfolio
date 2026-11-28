@@ -15,13 +15,15 @@ import {
   Services,
   Achievement,
 } from "../../components";
-import { headerData } from "../../data/headerData";
 
 function Main() {
   return (
     <div>
       <Helmet>
-        <title>{headerData.name} - Portfolio</title>
+        <title>
+          Bhaskar Kumar - Frontend Engineer | React.js, Next.js Developer
+          Portfolio
+        </title>
       </Helmet>
       <Navbar />
       <main>
@@ -34,7 +36,6 @@ function Main() {
         <Achievement />
         <Projects />
         <Education />
-        {/* {<Blog />} */}
         <Contacts />
       </main>
       <Footer />

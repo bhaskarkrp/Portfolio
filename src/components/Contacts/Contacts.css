@@ -151,7 +151,7 @@ a.personal-details:hover {
 
 .contacts-snackbar {
   background: var(--accent) !important;
-  color: #0b0d12 !important;
+  color: var(--on-accent) !important;
   font-family: var(--primaryFont) !important;
   font-weight: 500;
 }
@@ -183,8 +183,8 @@ a.personal-details:hover {
   width: 16px;
   height: 16px;
   border-radius: 50%;
-  border: 2px solid rgba(11, 13, 18, 0.25);
-  border-top-color: #0b0d12;
+  border: 2px solid color-mix(in srgb, currentColor 25%, transparent);
+  border-top-color: currentColor;
   animation: btn-spin 0.7s linear infinite;
 }
 

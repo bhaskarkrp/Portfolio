@@ -1,4 +1,6 @@
 import React from "react";
+import { NavHashLink as NavLink } from "react-router-hash-link";
+import { HiArrowRight } from "react-icons/hi";
 
 import { servicesData } from "../../data/servicesData";
 
@@ -22,8 +24,9 @@ function Services() {
             className="blurry-name"
           />
           <p className="section-lead">
-            These are some of the services I offer. Reach out to me if I can
-            help you with any!
+            From launching your first website to scaling a complex product,
+            here's how I can help as a freelancer, consultant or extra pair
+            of hands on your team.
           </p>
         </div>
         <div className="services-bodycontainer">
@@ -33,9 +36,24 @@ function Services() {
               id={service.id}
               index={index}
               title={service.title}
+              description={service.description}
               icon={service.icon}
             />
           ))}
+        </div>
+
+        <div className="services-cta card">
+          <div>
+            <h3>Available for freelance projects</h3>
+            <p>
+              Fixed-price or hourly, I work with startups, agencies and
+              businesses worldwide. Tell me what you're building and I'll get
+              back to you within a day.
+            </p>
+          </div>
+          <NavLink to="/#contacts" smooth className="btn btn-primary">
+            Start a project <HiArrowRight />
+          </NavLink>
         </div>
       </div>
     </section>

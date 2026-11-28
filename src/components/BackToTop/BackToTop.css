@@ -29,7 +29,7 @@
 }
 
 .backToTop:hover {
-  color: #0b0d12;
+  color: var(--on-accent);
   background: var(--accent);
   border-color: var(--accent);
 }
