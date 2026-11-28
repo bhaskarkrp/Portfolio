@@ -1,12 +1,14 @@
 export const aboutData = {
-  title: "Who I am",
-  description1:
-    "A Results-Driven Frontend Engineer from India with a passion for building high-performance web solutions and streamlining processes through automation.",
-  description2: `Specialize in crafting efficient, scalable software architectures that address complex challenges while driving innovation and tangible business outcomes.
-    With a proven track record of delivering high-performance web solutions, I combine technical expertise with strategic problem-solving to drive organizational innovation.
-<br/><br/>
-    My professional philosophy centers on continuous learning, process automation, and delivering innovative technological solutions. I'm passionate about transforming complex challenges into elegant, efficient software architectures that drive tangible business value.
-    <br/><br/>
-    Currently open to full-time and freelance opportunities in Software Engineering, Web Development, and emerging technology domains.`,
-  image: 2,
+  title: "Engineer who sweats the details",
+  // Keep it short and personal; this is the one place for your voice
+  paragraphs: [
+    "I'm a frontend engineer based in Bangalore. I like the hard part of the frontend: the screens with tens of thousands of rows, the flows where one invalid submission costs someone hours, the apps that have to load fast on a bad connection.",
+    "At Nike I own the BOM editing experience end to end, from the virtualized grid in the browser to the APIs and event streams that feed 10+ downstream systems. Before that I helped build Optum's Navigator from scratch, and cut support costs at Snapdeal by rebuilding their customer chat.",
+    "I also mentor developers and take on a small number of freelance projects each year.",
+  ],
+  education: {
+    degree: "B.Tech, Electronics & Communication Engineering",
+    school: "B. P. Poddar Institute of Management and Technology, Kolkata",
+    years: "2018 – 2022",
+  },
 };

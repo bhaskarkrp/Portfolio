@@ -1,13 +1,9 @@
 import React from "react";
 import { FaTwitter } from "react-icons/fa";
 import { generateTweets } from "../../scripts/generateTweetsAndEmail";
-import { Snackbar, SnackbarContent, IconButton } from "@material-ui/core";
-import CloseIcon from "@material-ui/icons/Close";
-import { ThemeContext } from "../../contexts/ThemeContext";
+import Toast from "../Common/Toast/Toast";
 
 function GetTweets() {
-  const { theme } = React.useContext(ThemeContext);
-
   const [open, setOpen] = React.useState(false);
   const [errMsg, setErrMsg] = React.useState("");
   const [isGenerating, setIsGenerating] = React.useState(false);
@@ -26,13 +22,7 @@ function GetTweets() {
     }
   }
 
-  function handleClose(event, reason) {
-    if (reason === "clickaway") {
-      return;
-    }
-
-    setOpen(false);
-  }
+  const handleClose = React.useCallback(() => setOpen(false), []);
 
   return (
     <div>
@@ -46,36 +36,7 @@ function GetTweets() {
           Generate Tweets
         </button>
       </div>
-      <Snackbar
-        anchorOrigin={{
-          vertical: "top",
-          horizontal: "center",
-        }}
-        open={open}
-        autoHideDuration={4000}
-        onClose={handleClose}
-      >
-        <SnackbarContent
-          action={
-            <React.Fragment>
-              <IconButton
-                size="small"
-                aria-label="close"
-                color="inherit"
-                onClick={handleClose}
-              >
-                <CloseIcon fontSize="small" />
-              </IconButton>
-            </React.Fragment>
-          }
-          style={{
-            backgroundColor: theme.primary,
-            color: theme.secondary,
-            fontFamily: "var(--primaryFont)",
-          }}
-          message={errMsg}
-        />
-      </Snackbar>
+      <Toast open={open} message={errMsg} onClose={handleClose} />
     </div>
   );
 }

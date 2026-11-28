@@ -11,6 +11,8 @@ export const experienceData = [
     id: 3,
     company: "Nike",
     jobtitle: "Software Engineer 2",
+    summary:
+      "Own the BOM editing experience end to end: a 60k-row bulk editor, a micro-frontend platform for 3 divisions, and real-time integration for 10+ downstream systems.",
     startYear: "Aug 2025",
     endYear: "Present",
     details: `● Built a mass-BOM edit capability enabling selection and instant preview of up to <b>60,000 BOMs</b> with <b>no perceptible lag</b> by using virtualization, incremental rendering, and optimized state management.
@@ -25,6 +27,8 @@ export const experienceData = [
     id: 2,
     company: "InspironLabs",
     jobtitle: "Software Engineer",
+    summary:
+      "Built Optum's Navigator from scratch as a core frontend engineer, and grew an SEO product's search rankings by 30%.",
     startYear: "Feb 2023",
     endYear: "Aug 2025",
     details: `● <b>Enhanced an advanced SEO product</b>, integrating content creation and competitive content analysis, <b>leading to a 30% increase in search engine rankings</b>.
@@ -41,6 +45,8 @@ export const experienceData = [
     id: 1,
     company: "Snapdeal",
     jobtitle: "Software Engineer",
+    summary:
+      "Rebuilt the customer-support chat on open source, saving ₹11 lakh per quarter and cutting unresolved tickets by 30%.",
     startYear: "May 2022",
     endYear: "Feb 2023",
     details: `● Improved a real-time chat application to resolve customer order issues, <b>achieved an impressive quarterly expense reduction of 11 lakhs</b>, bolstering organizational profitability through migrating from a proprietary platform to open-source with 0 data loss.

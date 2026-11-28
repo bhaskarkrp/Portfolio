@@ -1,94 +1,104 @@
-import React, { useRef } from "react";
-
-import SlickSlider from "react-slick";
-
-// react-slick is CommonJS; under Vite the default export can arrive wrapped
-const Slider = SlickSlider.default || SlickSlider;
-
-import { FaQuoteLeft } from "react-icons/fa";
-import { HiArrowLeft, HiArrowRight } from "react-icons/hi";
+import React, { useState } from "react";
 
 import { testimonialsData } from "../../data/testimonialsData";
-import { socialsData } from "../../data/socialsData";
+import { caseStudiesData } from "../../data/caseStudiesData";
 import BlurText from "../Common/BlurText";
 
 import "./Testimonials.css";
 
+const INITIAL_COUNT = 4;
+const LONG_QUOTE = 260; // characters before "Read more"
+
+// Order: `featured` first, then the rest, then quotes already shown in
+// case studies (to avoid repeating them up top unless featured)
+const quotedInCaseStudies = new Set(
+  caseStudiesData
+    .filter((c) => c.quote)
+    .map((c) => c.quote.author.split(",")[0].trim())
+);
+const rank = (t) => (t.featured ? 0 : quotedInCaseStudies.has(t.name) ? 2 : 1);
+const ordered = testimonialsData
+  .map((t, i) => ({ t, i }))
+  .sort((a, b) => rank(a.t) - rank(b.t) || a.i - b.i)
+  .map(({ t }) => t);
+
+const initials = (name) =>
+  name
+    .split(" ")
+    .map((n) => n[0])
+    .slice(0, 2)
+    .join("")
+    .toUpperCase();
+
+function Testimonial({ t }) {
+  const [expanded, setExpanded] = useState(false);
+  const text = t.text.trim();
+  const isLong = text.length > LONG_QUOTE;
+  const shown =
+    isLong && !expanded ? `${text.slice(0, LONG_QUOTE).trimEnd()}…` : text;
+
+  return (
+    <figure className="testimony-card card">
+      <blockquote>“{shown}”</blockquote>
+      {isLong && (
+        <button
+          type="button"
+          className="testimony-more"
+          onClick={() => setExpanded((e) => !e)}
+          aria-expanded={expanded}
+        >
+          {expanded ? "Show less" : "Read more"}
+        </button>
+      )}
+      <figcaption>
+        <span className="testimony-avatar" aria-hidden="true">
+          {initials(t.name)}
+        </span>
+        <span>
+          <span className="testimony-name">{t.name}</span>
+          <span className="testimony-title">{t.title}</span>
+        </span>
+      </figcaption>
+    </figure>
+  );
+}
+
 function Testimonials() {
-  const sliderRef = useRef();
+  const [showAll, setShowAll] = useState(false);
 
-  const settings = {
-    dots: true,
-    adaptiveHeight: true,
-    infinite: true,
-    speed: 600,
-    arrows: false,
-    slidesToShow: 1,
-    slidesToScroll: 1,
-    autoplay: true,
-    autoplaySpeed: 6000,
-    pauseOnHover: true,
-    draggable: true,
-    swipeToSlide: true,
-    swipe: true,
-  };
-
-  if (testimonialsData.length === 0) return null;
+  if (ordered.length === 0) return null;
+  const visible = showAll ? ordered : ordered.slice(0, INITIAL_COUNT);
 
   return (
     <section className="testimonials section" id="testimonials">
       <div className="section-container">
-        <div className="section-header section-header--center">
-          <span className="section-eyebrow">Kind words</span>
+        <div className="section-header">
+          <span className="section-eyebrow">Recommendations</span>
           <BlurText
-            text={"Recommendations"}
-            delay={120}
+            text={"What people I've worked with say"}
+            delay={90}
             animateBy="words"
             direction="top"
             className="blurry-name"
           />
         </div>
 
-        <div className="testimonials--slider">
-          <Slider {...settings} ref={sliderRef}>
-            {testimonialsData.map((test) => (
-              <div className="single--testimony" key={test.id}>
-                <figure className="testimony-card card">
-                  <FaQuoteLeft className="testimony-quote" aria-hidden="true" />
-                  <blockquote>{test.text}</blockquote>
-                  <figcaption>
-                    <img src={test.image} alt="" />
-                    <div>
-                      <a
-                        href={socialsData.linkedInReccomend}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="testimony-name"
-                      >
-                        {test.name}
-                      </a>
-                      <span className="testimony-title">{test.title}</span>
-                    </div>
-                  </figcaption>
-                </figure>
-              </div>
-            ))}
-          </Slider>
+        <div className="testimonials-grid">
+          {visible.map((t) => (
+            <Testimonial key={`${t.id}-${t.name}`} t={t} />
+          ))}
+        </div>
 
-          <div className="testimonials--controls">
+        <div className="testimonials-actions">
+          {ordered.length > INITIAL_COUNT && (
             <button
-              onClick={() => sliderRef.current.slickPrev()}
-              aria-label="Previous recommendation"
+              type="button"
+              className="btn btn-ghost"
+              onClick={() => setShowAll((s) => !s)}
             >
-              <HiArrowLeft />
+              {showAll ? "Show fewer" : `Show all ${ordered.length}`}
             </button>
-            <button
-              onClick={() => sliderRef.current.slickNext()}
-              aria-label="Next recommendation"
-            >
-              <HiArrowRight />
-            </button>
-          </div>
+          )}
         </div>
       </div>
     </section>

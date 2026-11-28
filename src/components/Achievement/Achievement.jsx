@@ -14,7 +14,7 @@ function Achievement() {
         <div className="section-header">
           <span className="section-eyebrow">Recognition</span>
           <BlurText
-            text={"Achievements"}
+            text={"Awards"}
             delay={120}
             animateBy="words"
             direction="top"

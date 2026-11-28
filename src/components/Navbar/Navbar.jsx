@@ -1,4 +1,5 @@
-import React, { useContext, useEffect, useState } from "react";
+import React, { useContext, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { NavHashLink as NavLink } from "react-router-hash-link";
 import { IoMenuSharp, IoHomeSharp, IoMoonOutline, IoSunnyOutline } from "react-icons/io5";
 import { HiDocumentText } from "react-icons/hi";
@@ -8,12 +9,10 @@ import { MdWork, MdPhone } from "react-icons/md";
 import {
   FaTools,
   FaUser,
-  FaUserGraduate,
   FaHandsHelping,
   FaQuoteLeft,
 } from "react-icons/fa";
-import Drawer from "@material-ui/core/Drawer";
-import CloseIcon from "@material-ui/icons/Close";
+import { IoClose as CloseIcon } from "react-icons/io5";
 
 import "./Navbar.css";
 import { headerData } from "../../data/headerData";
@@ -24,32 +23,33 @@ export const RESUME_URL =
 
 // Shown inline on desktop
 const primaryLinks = [
-  { to: "/#about", label: "About" },
+  { to: "/#work", label: "Work" },
   { to: "/#experience", label: "Experience" },
-  { to: "/#projects", label: "Projects" },
-  { to: "/#skills", label: "Skills" },
-  { to: "/#achievement", label: "Achievements" },
+  { to: "/#testimonials", label: "Recommendations" },
+  { to: "/#about", label: "About" },
 ];
 
 // Shown in the mobile drawer
 const drawerLinks = [
   { to: "/", label: "Home", icon: IoHomeSharp },
-  { to: "/#about", label: "About", icon: FaUser },
-  { to: "/#services", label: "Services", icon: FaHandsHelping },
-  { to: "/#skills", label: "Skills", icon: FaTools },
+  { to: "/#work", label: "Work", icon: BsFillGearFill },
   { to: "/#experience", label: "Experience", icon: MdWork },
   { to: "/#testimonials", label: "Recommendations", icon: FaQuoteLeft },
-  { to: "/#achievement", label: "Achievements", icon: GiAchievement },
-  { to: "/#projects", label: "Projects", icon: BsFillGearFill },
-  { to: "/#education", label: "Education", icon: FaUserGraduate },
+  { to: "/#achievement", label: "Awards", icon: GiAchievement },
+  { to: "/#about", label: "About", icon: FaUser },
+  { to: "/#projects", label: "Side projects", icon: FaTools },
+  { to: "/#services", label: "Work with me", icon: FaHandsHelping },
   { to: "/#contacts", label: "Contact", icon: MdPhone },
 ];
 
 function Navbar() {
-  const { setHandleDrawer, mode, toggleTheme } = useContext(ThemeContext);
+  const { mode, toggleTheme } = useContext(ThemeContext);
 
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const menuButtonRef = useRef(null);
+  const closeButtonRef = useRef(null);
+  const wasOpen = useRef(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -58,15 +58,24 @@ function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const handleDrawerOpen = () => {
-    setOpen(true);
-    setHandleDrawer();
-  };
+  const handleDrawerOpen = () => setOpen(true);
+  const handleDrawerClose = () => setOpen(false);
 
-  const handleDrawerClose = () => {
-    setOpen(false);
-    setHandleDrawer();
-  };
+  // Escape closes the menu; focus moves into it on open and back on close
+  useEffect(() => {
+    if (open) {
+      closeButtonRef.current?.focus();
+      const onKey = (e) => e.key === "Escape" && setOpen(false);
+      document.addEventListener("keydown", onKey);
+      wasOpen.current = true;
+      return () => document.removeEventListener("keydown", onKey);
+    }
+    if (wasOpen.current) {
+      menuButtonRef.current?.focus();
+      wasOpen.current = false;
+    }
+    return undefined;
+  }, [open]);
 
   const shortname = (name) =>
     name.length > 12 ? name.split(" ")[0] : name;
@@ -107,53 +116,64 @@ function Navbar() {
             Let's talk
           </NavLink>
           <button
+            ref={menuButtonRef}
             className="navbar--menu"
             onClick={handleDrawerOpen}
             aria-label="Open menu"
+            aria-expanded={open}
+            aria-controls="mobile-menu"
           >
             <IoMenuSharp />
           </button>
         </div>
       </div>
 
-      <Drawer
-        variant="temporary"
-        onClose={handleDrawerClose}
-        anchor="right"
-        open={open}
-        classes={{ paper: "navbar--drawer" }}
-        className="drawer"
-        disableScrollLock={true}
-      >
-        <div className="drawer--header">
-          <span className="navbar--logo">{shortname(headerData.name)}</span>
-          <button
-            className="drawer--close"
-            onClick={handleDrawerClose}
-            aria-label="Close menu"
+      {createPortal(
+        <div
+          className={`drawer${open ? " drawer--open" : ""}`}
+          aria-hidden={!open}
+        >
+          <div className="drawer--backdrop" onClick={handleDrawerClose} />
+          <div
+            id="mobile-menu"
+            className="navbar--drawer"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Site menu"
           >
-            <CloseIcon />
-          </button>
-        </div>
+            <div className="drawer--header">
+              <span className="navbar--logo">{shortname(headerData.name)}</span>
+              <button
+                ref={closeButtonRef}
+                className="drawer--close"
+                onClick={handleDrawerClose}
+                aria-label="Close menu"
+              >
+                <CloseIcon />
+              </button>
+            </div>
 
-        <nav className="drawer--links" onClick={handleDrawerClose}>
-          {drawerLinks.map(({ to, label, icon: Icon }) => (
-            <NavLink key={to} to={to} smooth className="drawer--item">
-              <Icon className="drawer--icon" />
-              <span>{label}</span>
-            </NavLink>
-          ))}
-          <a
-            href={RESUME_URL}
-            target="_blank"
-            rel="noreferrer"
-            className="drawer--item"
-          >
-            <HiDocumentText className="drawer--icon" />
-            <span>Resume</span>
-          </a>
-        </nav>
-      </Drawer>
+            <nav className="drawer--links" onClick={handleDrawerClose}>
+              {drawerLinks.map(({ to, label, icon: Icon }) => (
+                <NavLink key={to} to={to} smooth className="drawer--item">
+                  <Icon className="drawer--icon" />
+                  <span>{label}</span>
+                </NavLink>
+              ))}
+              <a
+                href={RESUME_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="drawer--item"
+              >
+                <HiDocumentText className="drawer--icon" />
+                <span>Resume</span>
+              </a>
+            </nav>
+          </div>
+        </div>,
+        document.body
+      )}
     </header>
   );
 }

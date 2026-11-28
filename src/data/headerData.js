@@ -1,19 +1,19 @@
 import resume from "../assets/pdf/Frontend-Eng.pdf";
-// import { pro_pic } from "./pro_pic";
 
 export const headerData = {
   name: "Bhaskar Kumar",
   smallIntro: "I'm Bhaskar Kumar",
-  title: [
-    "A Frontend Engineer",
-    "A React.js Developer",
-    "A Next.js Developer",
-    "Who loves creating cool stuff",
-    "Let's build something together!",
-  ],
+  role: "Software Engineer 2 at Nike",
+  // Hero headline: what you're known for, in one line
+  headline: "I build fast interfaces for massive data.",
   desciption:
-    "A results-driven Frontend Engineer with 4+ years of experience building high-performance web applications using JavaScript, TypeScript, React.js and Next.js. Currently diving deeper into backend technologies to broaden my expertise and contribute across the full stack.",
-  image:
-    "https://raw.githubusercontent.com/PhantomScript/asset-container/main/developer-portfolio/landingImg.png",
+    "Frontend engineer with 4+ years shipping React and TypeScript products at Nike, for Optum (UnitedHealthcare) and at Snapdeal. I specialise in data-heavy UIs, micro-frontends and the performance work that keeps them feeling instant.",
+  // Proof shown under the hero
+  stats: [
+    { value: "60,000", label: "BOMs edited at once" },
+    { value: "4,000 hrs", label: "saved per year at Nike" },
+    { value: "60%", label: "faster release cycles" },
+  ],
+  companies: ["Nike", "Optum", "InspironLabs", "Snapdeal"],
   resumePdf: resume,
 };

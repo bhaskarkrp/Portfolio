@@ -1,51 +1,83 @@
-.services-bodycontainer {
+.services-panel {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 1.25rem;
-}
-
-/* Freelance call-to-action */
-.services-cta {
-  margin-top: 1.5rem;
-  padding: clamp(1.5rem, 3vw, 2rem) clamp(1.5rem, 3vw, 2.25rem);
-  display: flex;
+  grid-template-columns: 1fr 1.1fr;
+  gap: clamp(2rem, 5vw, 4rem);
   align-items: center;
-  justify-content: space-between;
-  gap: 1.5rem;
+  padding: clamp(1.75rem, 4vw, 3rem);
   background:
-    radial-gradient(120% 140% at 100% 0%, var(--accent-soft), transparent 60%),
+    radial-gradient(120% 140% at 0% 0%, var(--accent-soft), transparent 55%),
     var(--surface);
   border-color: var(--accent-border);
+  font-family: var(--primaryFont);
 }
 
-.services-cta:hover {
+.services-panel:hover {
   box-shadow: none;
 }
 
-.services-cta h3 {
+.services-title {
   font-family: var(--displayFont);
-  font-size: clamp(1.2rem, 2.2vw, 1.45rem);
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  font-size: clamp(1.6rem, 3.2vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
   color: var(--text);
-  margin-bottom: 0.4rem;
 }
 
-.services-cta p {
-  font-family: var(--primaryFont);
-  font-size: 0.95rem;
-  line-height: 1.65;
+.services-intro p {
+  margin: 1rem 0 1.75rem;
+  font-size: 1rem;
+  line-height: 1.7;
   color: var(--muted);
-  max-width: 60ch;
+  max-width: 46ch;
 }
 
-.services-cta .btn {
+.services-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.services-list li {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.9rem 1rem;
+  border-radius: 14px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+
+.services-list strong {
+  display: block;
+  font-family: var(--displayFont);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.services-list li > span:last-child > span {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.service-icon {
   flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 1.15rem;
 }
 
-@media (max-width: 700px) {
-  .services-cta {
-    flex-direction: column;
-    align-items: flex-start;
+@media (max-width: 860px) {
+  .services-panel {
+    grid-template-columns: 1fr;
   }
 }

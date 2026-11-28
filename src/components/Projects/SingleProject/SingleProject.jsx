@@ -1,15 +1,15 @@
 import React from "react";
 import { FiExternalLink, FiGithub } from "react-icons/fi";
-import Fade from "react-reveal/Fade";
+import Reveal from "../../Common/Reveal/Reveal";
 
-import placeholder from "../../../assets/png/placeholder.png";
+import placeholder from "../../../assets/png/placeholder.webp";
 import "./SingleProject.css";
 
 function SingleProject({ id, name, desc, tags, code, demo, image }) {
   const slug = name.replace(/\s+/g, "-").toLowerCase();
 
   return (
-    <Fade bottom distance="20px">
+    <Reveal distance="20px">
       <article key={id} className="singleProject card">
         <a
           className="project--media"
@@ -60,7 +60,7 @@ function SingleProject({ id, name, desc, tags, code, demo, image }) {
           </div>
         </div>
       </article>
-    </Fade>
+    </Reveal>
   );
 }
 

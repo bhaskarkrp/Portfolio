@@ -1,109 +1,43 @@
-export const skillsData = [
-  "Typescript",
-  "Javascript",
-  "HTML",
-  "CSS",
-  "React",
-  "Next JS",
-  "ViteJS",
-  "Nuxt JS",
-  "Vue",
-  "Tailwind",
-  "Bootstrap",
-  "MaterialUI",
-  "Node",
-  "Git",
-  "MongoDB",
-  "Ruby",
-  "AWS",
-  "Firebase",
-  "Strapi",
-  "Nginx",
-  "Ubuntu"
+// Grouped by how you use them; shown in the "Toolbox" card in About
+export const skillGroups = [
+  {
+    title: "Core",
+    items: ["TypeScript", "JavaScript", "React", "Next.js", "HTML & CSS"],
+  },
+  {
+    title: "Frameworks & UI",
+    items: ["Vue", "Nuxt.js", "Tailwind CSS", "Material UI", "Bootstrap", "Design systems"],
+  },
+  {
+    title: "Frontend craft",
+    items: [
+      "Virtualization",
+      "Micro-frontends (Module Federation)",
+      "State management",
+      "Web performance",
+    ],
+  },
+  {
+    title: "Backend & infra",
+    items: [
+      "Node.js",
+      "REST APIs",
+      "Kafka / EventBridge",
+      "AWS (S3, Lambda, ECS, EKS)",
+      "MongoDB",
+      "PostgreSQL",
+      "Firebase",
+      "Strapi",
+      "Ruby",
+      "Nginx",
+    ],
+  },
+  {
+    title: "Tooling",
+    items: ["Vite", "Git", "Linux (Ubuntu)"],
+  },
+  {
+    title: "Ways of working",
+    items: ["Technical leadership", "Mentoring", "Agile delivery", "Testing & code review"],
+  },
 ];
-
-// Choose your skills from below. Make sure it's in the same format and spelled correctly.
-// Couldn't find the required skills? Raise an issue on github at https://github.com/hhhrrrttt222111/developer-portfolio/issues/new
-
-// AVAILABLE SKILLS
-
-/* 
-    HTML
-    CSS
-    JS 
-    React
-    Next JS
-    Nuxt JS
-    Node JS
-    Vue
-    Angular
-    Docker
-    Photoshop
-    Illustrator
-    Svelte
-    GCP
-    Azure
-    Fastify
-    Haxe
-    Ionic
-    Markdown
-    Microsoft Office
-    Picsart
-    Sketch
-    Unity
-    WolframAlpha
-    Adobe XD
-    After Effects
-    Bootstrap
-    Bulma
-    CapacitorJs
-    Coffeescript
-    MemSQL
-    C
-    C++
-    C#
-    Python
-    Java
-    Julia
-    Matlab
-    Swift
-    Ruby
-    Kotlin
-    Go
-    PHP
-    Flutter
-    Dart
-    Typescript
-    Swift
-    Git
-    Figma
-    Canva
-    Ubuntu
-    Bootstrap
-    MongoDB
-    Tailwind
-    ViteJS
-    VuetifyJS
-    MySQL
-    PostgreSQL
-    AWS
-    Firebase
-    Blender
-    Premiere Pro
-    Adobe Audition
-    Deno
-    Django
-    Gimp
-    Graphql
-    Lightroom
-    MaterialUI
-    Nginx
-    Numpy
-    OpenCV
-    Pytorch
-    Selenium
-    Strapi
-    Tensorflow
-    Webex
-    Wordpress
-*/

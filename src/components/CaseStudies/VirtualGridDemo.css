@@ -1,0 +1,249 @@
+.vg {
+  font-family: var(--primaryFont);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--bg);
+  overflow: hidden;
+}
+
+/* ---------- Toolbar ---------- */
+.vg-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  padding: 1rem 1.1rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.vg-bulk label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--muted);
+  margin-bottom: 0.4rem;
+}
+
+.vg-bulk-row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.vg-bulk select {
+  height: 36px;
+  padding: 0 0.75rem;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.875rem;
+}
+
+.vg-btn {
+  height: 36px;
+  padding: 0 0.95rem;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.vg-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.vg-btn--primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.vg-btn--primary:hover {
+  color: var(--on-accent);
+  filter: brightness(1.05);
+}
+
+.vg-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.vg-stats {
+  display: flex;
+  gap: 1.5rem;
+  margin: 0;
+}
+
+.vg-stats dt {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.vg-stats dd {
+  margin: 0.15rem 0 0;
+  font-family: var(--displayFont);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.vg-stats dd small {
+  font-family: var(--primaryFont);
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+/* ---------- Grid ---------- */
+.vg-table {
+  font-size: 0.85rem;
+}
+
+.vg-row {
+  display: grid;
+  grid-template-columns: 44px 1.1fr 1.1fr 1.6fr 0.9fr 1fr;
+  align-items: center;
+  height: 40px;
+  padding-right: 0.75rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+}
+
+.vg-row--head {
+  height: 38px;
+  background: var(--surface-2);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.vg-viewport {
+  position: relative;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.vg-viewport:focus-visible {
+  outline-offset: -2px;
+}
+
+.vg-spacer {
+  position: relative;
+}
+
+.vg-spacer .vg-row {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  will-change: transform;
+}
+
+.vg-row--selected {
+  background: var(--accent-soft);
+}
+
+.vg-cell {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding-right: 0.75rem;
+}
+
+.vg-cell--check {
+  display: flex;
+  justify-content: center;
+  padding: 0;
+}
+
+.vg-cell--check input {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.vg-cell--id,
+.vg-cell--style {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.8rem;
+}
+
+.vg-cell--style {
+  color: var(--muted);
+}
+
+.vg-old {
+  color: var(--muted);
+  margin-right: 0.4rem;
+}
+
+.vg-new {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.vg-status {
+  display: inline-block;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  background: var(--surface-2);
+  color: var(--muted);
+}
+
+.vg-status--approved,
+.vg-status--released {
+  background: rgba(52, 211, 153, 0.12);
+  color: #34d399;
+}
+
+.vg-status--in {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.vg-hint {
+  margin: 0;
+  padding: 0.8rem 1.1rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.8rem;
+  color: var(--muted);
+  background: var(--surface);
+}
+
+@media (max-width: 700px) {
+  .vg-row {
+    grid-template-columns: 34px 1.3fr 1.3fr 1fr;
+    padding-right: 0.5rem;
+  }
+  .vg-cell {
+    padding-right: 0.5rem;
+  }
+  .vg-cell--id {
+    font-size: 0.72rem;
+  }
+  .vg-cell--style,
+  .vg-cell--color {
+    display: none;
+  }
+  .vg-stats {
+    gap: 1rem;
+  }
+}

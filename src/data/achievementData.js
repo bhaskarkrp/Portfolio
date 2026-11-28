@@ -1,7 +1,7 @@
-import wowAward from "../components/Landing/img/wow awards.jpeg";
-import shiningStar from "../components/Landing/img/shiningStar.jpeg";
-import winAsATeam from "../components/Landing/img/nikeWinAsTeam.jpeg";
-import Maximizers2026 from "../components/Landing/img/maximizers.jpeg";
+import wowAward from "../components/Landing/img/wow-awards.webp";
+import shiningStar from "../components/Landing/img/shiningStar.webp";
+import winAsATeam from "../components/Landing/img/nikeWinAsTeam.webp";
+import Maximizers2026 from "../components/Landing/img/maximizers.webp";
 
 export const achievementData = {
   bio: "A few milestones I'm proud of: recognition from the teams I've worked with for shipping high-impact work, solving hard problems, and raising the bar for the products we build.",

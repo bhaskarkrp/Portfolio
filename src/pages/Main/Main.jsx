@@ -5,15 +5,14 @@ import {
   Navbar,
   Footer,
   Landing,
-  About,
-  Skills,
-  Testimonials,
-  Education,
+  CaseStudies,
   Experience,
-  Contacts,
+  Testimonials,
+  Achievement,
+  About,
   Projects,
   Services,
-  Achievement,
+  Contacts,
 } from "../../components";
 
 function Main() {
@@ -28,14 +27,13 @@ function Main() {
       <Navbar />
       <main>
         <Landing />
-        <About />
-        <Services />
-        <Skills />
+        <CaseStudies />
         <Experience />
         <Testimonials />
         <Achievement />
+        <About />
         <Projects />
-        <Education />
+        <Services />
         <Contacts />
       </main>
       <Footer />

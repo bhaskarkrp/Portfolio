@@ -22,7 +22,6 @@ const getInitialMode = () => {
 
 function ThemeContextProvider(props) {
   const [mode, setMode] = useState(getInitialMode);
-  const [drawerOpen, setDrawerOpen] = useState(false);
 
   const theme = mode === "light" ? themeData.lightTheme : themeData.theme;
 
@@ -38,11 +37,7 @@ function ThemeContextProvider(props) {
 
   const toggleTheme = () => setMode((m) => (m === "dark" ? "light" : "dark"));
 
-  const setHandleDrawer = () => {
-    setDrawerOpen(!drawerOpen);
-  };
-
-  const value = { theme, mode, toggleTheme, drawerOpen, setHandleDrawer };
+  const value = { theme, mode, toggleTheme };
   return (
     <ThemeContext.Provider value={value}>{props.children}</ThemeContext.Provider>
   );

@@ -149,12 +149,6 @@ a.personal-details:hover {
   transform: translateY(-3px);
 }
 
-.contacts-snackbar {
-  background: var(--accent) !important;
-  color: var(--on-accent) !important;
-  font-family: var(--primaryFont) !important;
-  font-weight: 500;
-}
 
 @media (max-width: 900px) {
   .contacts-body {

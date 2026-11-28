@@ -1,9 +1,6 @@
-import ikea_image from "../assets/svg/projects/ikea.png";
-import martine_image from "../assets/svg/projects/travel.png";
-import promptpedia from "../assets/svg/projects/promptpedia.png";
-import tiktok from "../assets/svg/projects/tiktok.png";
-import calenderView from "../assets/svg/projects/calenderView.png";
-import recruiterEmailView from "../assets/svg/projects/recruiterEmailView.png";
+import promptpedia from "../assets/svg/projects/promptpedia.webp";
+import calenderView from "../assets/svg/projects/calenderView.webp";
+import recruiterEmailView from "../assets/svg/projects/recruiterEmailView.webp";
 
 export const projectsData = [
   {
@@ -42,24 +39,6 @@ export const projectsData = [
     image: calenderView,
   },
   {
-    id: 4,
-    projectName: "TikTok-clone",
-    projectDesc:
-      "TikTok-clone is a web application that allows users to login/signup, watch and upload short videos",
-    tags: [
-      "Next.js",
-      "typeScript",
-      "CSS",
-      "context-api",
-      "appwrite",
-      "canvas",
-      "zustand",
-    ],
-    code: "https://github.com/bhaskarkrp/TikTok-clone",
-    demo: "https://tik-tok-clone-sigma.vercel.app/",
-    image: tiktok,
-  },
-  {
     id: 3,
     projectName: "PromptPedia",
     projectDesc:
@@ -68,26 +47,6 @@ export const projectsData = [
     code: "https://github.com/bhaskarkrp/promptpedia",
     demo: "https://promptpedia-okpv.vercel.app",
     image: promptpedia,
-  },
-  {
-    id: 2,
-    projectName: "Ikea.com-clone",
-    projectDesc:
-      "I developed and designed a website using ReactJS and Materialui, hosted on Vercel Pages, to showcase an international shopping website Ikea for home furnishing that offers a wide range of well-designed, functional home furnishing products at prices so low.",
-    tags: ["React", "Context-API", "Material Ui"],
-    code: "https://github.com/bhaskarkrp/Ikea-Clone",
-    demo: "https://ikea-clone2.vercel.app/",
-    image: ikea_image,
-  },
-  {
-    id: 1,
-    projectName: "Travel Website clone",
-    projectDesc:
-      "I created a web application that provides users to choose affordable dream hotel rooms and dinings, using HTML5 and CSS3 Grid Layouts for design and hosted on GitHub Pages.",
-    tags: ["JavaScript", "HTML5", "CSS3"],
-    code: "https://github.com/bhaskarkrp/Travel_clone/",
-    demo: "https://bhaskarkrp.github.io/Travel_clone/",
-    image: martine_image,
   },
 ];
 

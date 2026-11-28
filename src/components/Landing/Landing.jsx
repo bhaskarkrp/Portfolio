@@ -4,14 +4,13 @@ import { NavHashLink as NavLink } from "react-router-hash-link";
 import "./Landing.css";
 import { headerData } from "../../data/headerData";
 import { socialsData } from "../../data/socialsData";
-import proPic from "./img/profile_prof.png";
+import proPic from "./img/avatar.webp";
 
-import { FaInstagram, FaLinkedin, FaGithub, FaTwitter } from "react-icons/fa";
+import { FaLinkedin, FaGithub, FaTwitter } from "react-icons/fa";
 import { SiLeetcode } from "react-icons/si";
 import { HiArrowRight, HiDownload } from "react-icons/hi";
-import TypewriterText from "../Common/TypewriterText/TypewriterText";
 import BlurText from "../Common/BlurText";
-import { Fade } from "react-reveal";
+import Reveal from "../Common/Reveal/Reveal";
 import { RESUME_URL } from "../Navbar/Navbar";
 
 const socials = [
@@ -19,7 +18,6 @@ const socials = [
   { href: socialsData.github, icon: FaGithub, label: "GitHub" },
   { href: socialsData.twitter, icon: FaTwitter, label: "Twitter" },
   { href: socialsData.leetcode, icon: SiLeetcode, label: "LeetCode" },
-  { href: socialsData.instagram, icon: FaInstagram, label: "Instagram" },
 ].filter((s) => s.href);
 
 function Landing() {
@@ -30,64 +28,82 @@ function Landing() {
 
       <div className="landing--container">
         <div className="landing--content">
-          <span className="landing--badge">
-            <span className="landing--dot" />
-            Open to new opportunities
-          </span>
+          <p className="landing--eyebrow">
+            <img src={proPic} alt="" className="landing--avatar" />
+            <span>
+              <strong>{headerData.name}</strong> · {headerData.role}
+            </span>
+          </p>
 
           <BlurText
             as="h1"
-            text={headerData.smallIntro}
-            delay={150}
+            text={headerData.headline}
+            delay={90}
             animateBy="words"
             direction="top"
-            className="blurry-name landing--name"
+            className="blurry-name landing--headline"
           />
 
-          <TypewriterText texts={headerData.title} />
-
-          <Fade bottom distance="20px">
+          <Reveal distance="20px">
             <p className="landing--desc">{headerData.desciption}</p>
 
             <div className="landing--buttons">
-              <NavLink to="/#contacts" smooth className="btn btn-primary">
-                Get in touch <HiArrowRight />
+              <NavLink to="/#work" smooth className="btn btn-primary">
+                See my work <HiArrowRight />
               </NavLink>
-              {headerData.resumePdf && (
-                <a
-                  href={RESUME_URL}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="btn btn-ghost"
-                >
-                  <HiDownload /> Download CV
-                </a>
-              )}
+              <a
+                href={RESUME_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="btn btn-ghost"
+              >
+                <HiDownload /> Resume
+              </a>
+              <div className="landing--socials">
+                {socials.map(({ href, icon: Icon, label }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={label}
+                    className="landing--social"
+                  >
+                    <Icon />
+                  </a>
+                ))}
+              </div>
             </div>
-
-            <div className="landing--socials">
-              {socials.map(({ href, icon: Icon, label }) => (
-                <a
-                  key={label}
-                  href={href}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={label}
-                  className="landing--social"
-                >
-                  <Icon />
-                </a>
-              ))}
-            </div>
-          </Fade>
+          </Reveal>
         </div>
 
-        <Fade right distance="30px">
-          <div className="landing--visual">
-            <div className="landing--ring" aria-hidden="true" />
-            <img src={proPic} alt={headerData.name} className="landing--img" />
+        <Reveal distance="20px" delay={200}>
+          <div className="landing--proof">
+            <dl className="landing--stats">
+              {headerData.stats.map((s) => (
+                <div key={s.label} className="landing--stat">
+                  <dt>{s.label}</dt>
+                  <dd>{s.value}</dd>
+                </div>
+              ))}
+            </dl>
+            <div className="landing--companies">
+              <span className="landing--companies-label">
+                Companies I've worked with
+              </span>
+              <ul>
+                {headerData.companies.map((name) => (
+                  <li key={name} className="landing--company">
+                    <span className="landing--company-mark" aria-hidden="true">
+                      {name.charAt(0)}
+                    </span>
+                    {name}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
-        </Fade>
+        </Reveal>
       </div>
     </section>
   );

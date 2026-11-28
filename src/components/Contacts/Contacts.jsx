@@ -1,6 +1,4 @@
-import React, { useState } from "react";
-import { Snackbar, IconButton, SnackbarContent } from "@material-ui/core";
-import CloseIcon from "@material-ui/icons/Close";
+import React, { useCallback, useState } from "react";
 import isEmail from "validator/lib/isEmail";
 import { FaTwitter, FaLinkedinIn, FaGithub, FaInstagram } from "react-icons/fa";
 import { SiLeetcode } from "react-icons/si";
@@ -12,7 +10,8 @@ import { socialsData } from "../../data/socialsData";
 import { contactsData } from "../../data/contactsData";
 import "./Contacts.css";
 import BlurText from "../Common/BlurText";
-import { Fade } from "react-reveal";
+import Reveal from "../Common/Reveal/Reveal";
+import Toast from "../Common/Toast/Toast";
 
 // Web3Forms public access key (safe to ship in client code)
 const WEB3FORMS_ACCESS_KEY = "59d7fc26-c20a-461c-af3e-dfb89d22fde5";
@@ -36,13 +35,7 @@ function Contacts() {
   const [loading, setLoading] = useState(false);
   const [errMsg, setErrMsg] = useState("");
 
-  const handleClose = (event, reason) => {
-    if (reason === "clickaway") {
-      return;
-    }
-
-    setOpen(false);
-  };
+  const handleClose = useCallback(() => setOpen(false), []);
 
   const handleContactForm = (e) => {
     e.preventDefault();
@@ -121,7 +114,7 @@ function Contacts() {
           </p>
         </div>
 
-        <Fade bottom distance="20px">
+        <Reveal distance="20px">
           <div className="contacts-body">
             <form className="contacts-form card" onSubmit={handleContactForm}>
               <div className="form-row">
@@ -236,29 +229,9 @@ function Contacts() {
               </div>
             </div>
           </div>
-        </Fade>
+        </Reveal>
 
-        <Snackbar
-          anchorOrigin={{ vertical: "top", horizontal: "center" }}
-          open={open}
-          autoHideDuration={4000}
-          onClose={handleClose}
-        >
-          <SnackbarContent
-            className="contacts-snackbar"
-            action={
-              <IconButton
-                size="small"
-                aria-label="close"
-                color="inherit"
-                onClick={handleClose}
-              >
-                <CloseIcon fontSize="small" />
-              </IconButton>
-            }
-            message={errMsg}
-          />
-        </Snackbar>
+        <Toast open={open} message={errMsg} onClose={handleClose} />
       </div>
     </section>
   );

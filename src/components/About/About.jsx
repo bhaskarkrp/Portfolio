@@ -1,18 +1,20 @@
-import React, { useContext } from "react";
+import React from "react";
+import Reveal from "../Common/Reveal/Reveal";
+import { FaGraduationCap } from "react-icons/fa";
 
 import "./About.css";
-import { ThemeContext } from "../../contexts/ThemeContext";
 import { aboutData } from "../../data/aboutData";
+import { skillGroups } from "../../data/skillsData";
 import BlurText from "../Common/BlurText";
-import { Fade } from "react-reveal";
 
 function About() {
-  const { theme } = useContext(ThemeContext);
+  const { education } = aboutData;
+
   return (
     <section className="about section" id="about">
       <div className="section-container about-body">
         <div className="about-description">
-          <span className="section-eyebrow">About me</span>
+          <span className="section-eyebrow">About</span>
           <BlurText
             text={aboutData.title}
             delay={120}
@@ -20,22 +22,41 @@ function About() {
             direction="top"
             className="blurry-name"
           />
-          <Fade bottom distance="20px">
-            <p className="about-lead">{aboutData.description1}</p>
-            <p
-              className="about-text"
-              dangerouslySetInnerHTML={{ __html: aboutData.description2 }}
-            />
-          </Fade>
+          <Reveal distance="20px">
+            <div className="about-text">
+              {aboutData.paragraphs.map((p) => (
+                <p key={p.slice(0, 24)}>{p}</p>
+              ))}
+            </div>
+            <div className="about-education">
+              <span className="about-education__icon" aria-hidden="true">
+                <FaGraduationCap />
+              </span>
+              <div>
+                <strong>{education.degree}</strong>
+                <span>
+                  {education.school} · {education.years}
+                </span>
+              </div>
+            </div>
+          </Reveal>
         </div>
-        <Fade right distance="30px">
-          <div className="about-img">
-            <img
-              src={aboutData.image === 1 ? theme.aboutimg2 : theme.aboutimg1}
-              alt=""
-            />
+
+        <Reveal distance="20px" delay={150}>
+          <div className="about-skills card" id="skills">
+            <h3>Toolbox</h3>
+            {skillGroups.map((group) => (
+              <div key={group.title} className="about-skills__group">
+                <h4>{group.title}</h4>
+                <ul>
+                  {group.items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
-        </Fade>
+        </Reveal>
       </div>
     </section>
   );

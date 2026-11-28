@@ -1,5 +1,6 @@
-import React from "react";
-import Fade from "react-reveal/Fade";
+import React, { useState } from "react";
+import { HiChevronDown } from "react-icons/hi";
+import Reveal from "../Common/Reveal/Reveal";
 
 import "./Experience.css";
 
@@ -10,8 +11,10 @@ const formatDetails = (html = "") =>
     .map((item) => item.replace(/●/g, "").trim())
     .filter(Boolean);
 
-function ExperienceCard({ id, company, jobtitle, startYear, endYear, details }) {
+function ExperienceCard({ id, company, jobtitle, summary, startYear, endYear, details }) {
   const points = formatDetails(details);
+  const [open, setOpen] = useState(false);
+  const detailsId = `exp-details-${id}`;
   const isCurrent = /present/i.test(endYear);
 
   return (
@@ -20,7 +23,7 @@ function ExperienceCard({ id, company, jobtitle, startYear, endYear, details }) 
         className={`timeline-dot ${isCurrent ? "timeline-dot--active" : ""}`}
         aria-hidden="true"
       />
-      <Fade bottom distance="20px">
+      <Reveal distance="20px">
         <article className="experience-card card">
           <header className="experience-card__header">
             <div>
@@ -35,15 +38,30 @@ function ExperienceCard({ id, company, jobtitle, startYear, endYear, details }) 
               {startYear} — {endYear}
             </span>
           </header>
+          {summary && <p className="experience-card__summary">{summary}</p>}
           {points.length > 0 && (
-            <ul className="experience-card__points">
-              {points.map((point, i) => (
-                <li key={i} dangerouslySetInnerHTML={{ __html: point }} />
-              ))}
-            </ul>
+            <>
+              <button
+                type="button"
+                className="experience-card__toggle"
+                aria-expanded={open}
+                aria-controls={detailsId}
+                onClick={() => setOpen((o) => !o)}
+              >
+                {open ? "Hide details" : `Show ${points.length} highlights`}
+                <HiChevronDown className={open ? "is-open" : ""} aria-hidden="true" />
+              </button>
+              {open && (
+                <ul id={detailsId} className="experience-card__points">
+                  {points.map((point, i) => (
+                    <li key={i} dangerouslySetInnerHTML={{ __html: point }} />
+                  ))}
+                </ul>
+              )}
+            </>
           )}
         </article>
-      </Fade>
+      </Reveal>
     </li>
   );
 }

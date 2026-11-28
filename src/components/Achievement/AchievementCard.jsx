@@ -1,5 +1,5 @@
 import React from "react";
-import Fade from "react-reveal/Fade";
+import Reveal from "../Common/Reveal/Reveal";
 import { AiOutlineCalendar } from "react-icons/ai";
 import { HiOutlineOfficeBuilding } from "react-icons/hi";
 
@@ -7,7 +7,7 @@ import "./Achievement.css";
 
 function AchievementCard({ id, title, details, date, field, image }) {
   return (
-    <Fade bottom distance="20px">
+    <Reveal distance="20px">
       <article key={id} className="achievement-card card">
         {image && (
           <div className="achievement-card__media">
@@ -31,7 +31,7 @@ function AchievementCard({ id, title, details, date, field, image }) {
           <p className="achievement-card__details">{details}</p>
         </div>
       </article>
-    </Fade>
+    </Reveal>
   );
 }
 

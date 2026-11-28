@@ -26,6 +26,7 @@ function Experience() {
               key={exp.id}
               id={exp.id}
               jobtitle={exp.jobtitle}
+              summary={exp.summary}
               company={exp.company}
               startYear={exp.startYear}
               endYear={exp.endYear}

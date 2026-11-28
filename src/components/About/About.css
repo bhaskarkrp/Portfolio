@@ -1,45 +1,116 @@
 .about-body {
   display: grid;
-  grid-template-columns: 1.4fr 1fr;
-  align-items: center;
-  gap: clamp(2rem, 6vw, 5rem);
-}
-
-.about-lead {
-  font-family: var(--primaryFont);
-  font-size: clamp(1.1rem, 1.6vw, 1.3rem);
-  font-weight: 500;
-  line-height: 1.6;
-  color: var(--text);
-  margin-bottom: 1.25rem;
+  grid-template-columns: 1.3fr 1fr;
+  align-items: start;
+  gap: clamp(2rem, 6vw, 4.5rem);
 }
 
 .about-text {
+  display: grid;
+  gap: 1.1rem;
+}
+
+.about-text p {
   font-family: var(--primaryFont);
-  font-size: 1rem;
+  font-size: clamp(1rem, 1.4vw, 1.1rem);
   line-height: 1.8;
   color: var(--muted);
 }
 
-.about-img {
-  display: flex;
-  justify-content: center;
-  pointer-events: none;
+.about-text p:first-child {
+  color: var(--text);
+  font-size: clamp(1.1rem, 1.6vw, 1.25rem);
+  line-height: 1.7;
 }
 
-.about-img > img {
-  width: min(100%, 360px);
-  filter: drop-shadow(0 30px 60px rgba(0, 0, 0, 0.35));
+.about-education {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-top: 2rem;
+  font-family: var(--primaryFont);
+}
+
+.about-education__icon {
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 1.15rem;
+}
+
+.about-education strong {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.about-education span {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* Skills card */
+.about-skills {
+  padding: 1.75rem;
+  font-family: var(--primaryFont);
+  scroll-margin-top: 90px;
+}
+
+.about-skills:hover {
+  box-shadow: none;
+}
+
+.about-skills h3 {
+  font-family: var(--displayFont);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 1.25rem;
+}
+
+.about-skills__group + .about-skills__group {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+
+.about-skills h4 {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.65rem;
+}
+
+.about-skills ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.about-skills li {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text);
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
 }
 
 @media (max-width: 900px) {
   .about-body {
     grid-template-columns: 1fr;
-  }
-  .about-img {
-    order: -1;
-  }
-  .about-img > img {
-    width: min(60vw, 240px);
   }
 }

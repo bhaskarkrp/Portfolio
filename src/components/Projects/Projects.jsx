@@ -19,14 +19,18 @@ function Projects() {
       <div className="section-container">
         <div className="section-header projects--header">
           <div>
-            <span className="section-eyebrow">Selected work</span>
+            <span className="section-eyebrow">On the side</span>
             <BlurText
-              text={"Projects"}
+              text={"Side projects"}
               delay={120}
               animateBy="words"
               direction="top"
               className="blurry-name"
             />
+            <p className="section-lead">
+              Small tools I build in my own time to try out new tech and
+              scratch my own itches.
+            </p>
           </div>
           {projectsData.length > 6 && (
             <Link to="/projects" className="btn btn-ghost">

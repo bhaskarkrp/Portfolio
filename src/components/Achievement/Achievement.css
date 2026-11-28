@@ -1,13 +1,15 @@
 .achievement-cards {
   display: grid;
+  grid-template-columns: repeat(2, 1fr);
   gap: 1.25rem;
 }
 
 .achievement-card {
+  height: 100%;
   display: grid;
-  grid-template-columns: 220px 1fr;
-  gap: 1.5rem;
-  padding: 1.25rem;
+  grid-template-columns: 132px 1fr;
+  gap: 1.25rem;
+  padding: 1.1rem;
   align-items: start;
 }
 
@@ -18,7 +20,7 @@
 .achievement-card__media {
   border-radius: 12px;
   overflow: hidden;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 1;
   background: var(--surface-2);
   border: 1px solid var(--border);
 }
@@ -31,50 +33,57 @@
 }
 
 .achievement-card:hover .achievement-card__media img {
-  transform: scale(1.04);
-}
-
-.achievement-card__content {
-  padding: 0.25rem 0.25rem 0.25rem 0;
+  transform: scale(1.05);
 }
 
 .achievement-card__meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-bottom: 0.75rem;
+  gap: 0.4rem;
+  margin-bottom: 0.6rem;
 }
 
 .achievement-card__meta span {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
+  gap: 0.3rem;
   font-family: var(--primaryFont);
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   font-weight: 500;
   color: var(--accent);
-  padding: 0.3rem 0.7rem;
+  padding: 0.2rem 0.6rem;
   border-radius: 999px;
   background: var(--accent-soft);
 }
 
 .achievement-card__title {
   font-family: var(--displayFont);
-  font-size: clamp(1.1rem, 2vw, 1.3rem);
+  font-size: 1.05rem;
   font-weight: 600;
   letter-spacing: -0.01em;
+  line-height: 1.3;
   color: var(--text);
-  margin-bottom: 0.6rem;
+  margin-bottom: 0.4rem;
 }
 
 .achievement-card__details {
   font-family: var(--primaryFont);
-  font-size: 0.95rem;
-  line-height: 1.7;
+  font-size: 0.875rem;
+  line-height: 1.6;
   color: var(--muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
-@media (max-width: 700px) {
+@media (max-width: 900px) {
+  .achievement-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
   .achievement-card {
     grid-template-columns: 1fr;
   }

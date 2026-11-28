@@ -1,12 +1,10 @@
 import React from "react";
 import { NavHashLink as NavLink } from "react-router-hash-link";
 import { HiArrowRight } from "react-icons/hi";
+import Reveal from "../Common/Reveal/Reveal";
 
 import { servicesData } from "../../data/servicesData";
-
 import "./Services.css";
-import SingleService from "./SingleService/SingleService";
-import BlurText from "../Common/BlurText";
 
 function Services() {
   if (servicesData.length === 0) return null;
@@ -14,47 +12,38 @@ function Services() {
   return (
     <section className="services section" id="services">
       <div className="section-container">
-        <div className="section-header section-header--center">
-          <span className="section-eyebrow">What I offer</span>
-          <BlurText
-            text={"Services"}
-            delay={120}
-            animateBy="words"
-            direction="top"
-            className="blurry-name"
-          />
-          <p className="section-lead">
-            From launching your first website to scaling a complex product,
-            here's how I can help as a freelancer, consultant or extra pair
-            of hands on your team.
-          </p>
-        </div>
-        <div className="services-bodycontainer">
-          {servicesData.map((service, index) => (
-            <SingleService
-              key={service.id}
-              id={service.id}
-              index={index}
-              title={service.title}
-              description={service.description}
-              icon={service.icon}
-            />
-          ))}
-        </div>
+        <Reveal distance="20px">
+          <div className="services-panel card">
+            <div className="services-intro">
+              <span className="section-eyebrow">Work with me</span>
+              <h2 className="services-title">
+                Available for a few freelance projects
+              </h2>
+              <p>
+                Fixed-price or hourly, for startups, agencies and businesses
+                worldwide. Tell me what you're building and I'll reply within
+                a day.
+              </p>
+              <NavLink to="/#contacts" smooth className="btn btn-primary">
+                Start a project <HiArrowRight />
+              </NavLink>
+            </div>
 
-        <div className="services-cta card">
-          <div>
-            <h3>Available for freelance projects</h3>
-            <p>
-              Fixed-price or hourly, I work with startups, agencies and
-              businesses worldwide. Tell me what you're building and I'll get
-              back to you within a day.
-            </p>
+            <ul className="services-list">
+              {servicesData.map((s) => (
+                <li key={s.id}>
+                  <span className="service-icon" aria-hidden="true">
+                    {s.icon}
+                  </span>
+                  <span>
+                    <strong>{s.title}</strong>
+                    <span>{s.description}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
           </div>
-          <NavLink to="/#contacts" smooth className="btn btn-primary">
-            Start a project <HiArrowRight />
-          </NavLink>
-        </div>
+        </Reveal>
       </div>
     </section>
   );
