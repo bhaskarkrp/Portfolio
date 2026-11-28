@@ -28,18 +28,18 @@ export const experienceData = [
     company: "InspironLabs",
     jobtitle: "Software Engineer",
     summary:
-      "Built Optum's Navigator from scratch as a core frontend engineer, and grew an SEO product's search rankings by 30%.",
+      "Helped rebuild Optum's Navigator from the ground up as a core frontend engineer, and grew an SEO product's search rankings by 30%.",
     startYear: "Feb 2023",
     endYear: "Aug 2025",
     details: `● <b>Enhanced an advanced SEO product</b>, integrating content creation and competitive content analysis, <b>leading to a 30% increase in search engine rankings</b>.
     <br/><br/>
     ● Utilized analytics tools to monitor and optimize website performance, <b>reducing load time by 20% and improving user engagement</b>.
     <br/><br/>
-    ● Led the development of the Navigator from scratch for Optum, the largest healthcare product provider in the USA (UHC), <b>resulting in a 25% increase in user satisfaction.</b>
+    ● Built core features of Optum's new Navigator from the ground up as a frontend engineer, for the largest healthcare product provider in the USA (UHC), <b>contributing to a 25% increase in user satisfaction.</b>
     <br/><br/>
     ● Employed agile methodologies to manage project timelines and deliverables, optimizing performance and creating an excellent user interface, <b>reducing user errors by 15%.</b>
     <br/><br/>
-    ● <b>Managed a team of eight developers</b>, providing guidance and support to achieve project goals.Facilitated daily stand-ups, sprint planning, and retrospectives to maintain agile workflows.`,
+    ● Worked within an <b>eight-developer agile team</b>, contributing to stand-ups, sprint planning and retrospectives, and supporting teammates through code reviews.`,
   },
   {
     id: 1,

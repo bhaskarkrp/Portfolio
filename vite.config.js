@@ -4,18 +4,25 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
 const OUT_DIR = "build";
+const buildDate = () => new Date().toISOString().slice(0, 10); // YYYY-MM-DD (UTC)
 
-// Stamps the build date into every <lastmod> of the deployed sitemap.xml,
-// so search engines see a fresh date on each deploy without manual edits.
-// public/sitemap.xml stays the source of truth for which URLs are listed.
-function sitemapLastmod() {
+// Stamps the build date into the deployed sitemap.xml (<lastmod>) and into the
+// structured data in index.html ("dateModified"), so search engines see a fresh
+// date on each deploy without manual edits.
+function stampBuildDate() {
   return {
-    name: "sitemap-lastmod",
+    name: "stamp-build-date",
     apply: "build",
+    transformIndexHtml(html) {
+      return html.replace(
+        /"dateModified": "[^"]*"/g,
+        `"dateModified": "${buildDate()}"`
+      );
+    },
     closeBundle() {
       const file = resolve(OUT_DIR, "sitemap.xml");
       if (!existsSync(file)) return;
-      const today = new Date().toISOString().slice(0, 10); // YYYY-MM-DD (UTC)
+      const today = buildDate();
       const xml = readFileSync(file, "utf8").replace(
         /<lastmod>[^<]*<\/lastmod>/g,
         `<lastmod>${today}</lastmod>`
@@ -27,7 +34,7 @@ function sitemapLastmod() {
 }
 
 export default defineConfig({
-  plugins: [react(), sitemapLastmod()],
+  plugins: [react(), stampBuildDate()],
   // Keep existing REACT_APP_* env vars working alongside VITE_*
   envPrefix: ["VITE_", "REACT_APP_"],
   server: {
