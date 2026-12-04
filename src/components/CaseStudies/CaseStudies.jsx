@@ -93,14 +93,14 @@ function CaseStudy({ study, index }) {
 
           {study.flow && <Flow steps={study.flow} />}
 
-          {hasDemo && (
+          {/* {hasDemo && (
             <div className="cs__demo">
               <h4>
                 Live demo <span>· the technique, in your browser</span>
               </h4>
               <VirtualGridDemo />
             </div>
-          )}
+          )} */}
 
           <footer className="cs__footer">
             <ul className="cs__tags">

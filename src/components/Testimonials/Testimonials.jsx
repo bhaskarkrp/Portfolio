@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { FaLinkedin } from "react-icons/fa";
 
 import { testimonialsData } from "../../data/testimonialsData";
 import { caseStudiesData } from "../../data/caseStudiesData";
@@ -55,7 +56,20 @@ function Testimonial({ t }) {
           {initials(t.name)}
         </span>
         <span>
-          <span className="testimony-name">{t.name}</span>
+          {t.linkedin ? (
+            <a
+              href={t.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="testimony-name testimony-name--link"
+              aria-label={`${t.name} on LinkedIn (opens in a new tab)`}
+            >
+              {t.name}
+              <FaLinkedin aria-hidden="true" />
+            </a>
+          ) : (
+            <span className="testimony-name">{t.name}</span>
+          )}
           <span className="testimony-title">{t.title}</span>
         </span>
       </figcaption>

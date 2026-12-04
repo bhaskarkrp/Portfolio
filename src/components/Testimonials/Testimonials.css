@@ -74,6 +74,25 @@
   color: var(--text);
 }
 
+.testimony-name--link {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: color 0.2s;
+}
+
+.testimony-name--link svg {
+  font-size: 0.85rem;
+  color: var(--muted);
+  transition: color 0.2s;
+}
+
+.testimony-name--link:hover,
+.testimony-name--link:hover svg {
+  color: var(--accent);
+}
+
 .testimony-title {
   font-size: 0.825rem;
   color: var(--muted);

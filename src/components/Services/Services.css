@@ -32,6 +32,19 @@
   max-width: 46ch;
 }
 
+.services-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.services-note {
+  display: block;
+  margin-top: 1.25rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
 .services-list {
   list-style: none;
   padding: 0;

@@ -1,29 +1,35 @@
-import { FaLaptopCode, FaRocket, FaFigma, FaTachometerAlt } from "react-icons/fa";
+import {
+  FaTable,
+  FaProjectDiagram,
+  FaTachometerAlt,
+  FaLayerGroup,
+} from "react-icons/fa";
 
-// Freelance offerings shown in the "Work with me" block
+// What I bring to a team, shown in the "Work with me" block.
+// Each description is backed by a result from the case studies.
 export const servicesData = [
   {
     id: 1,
-    title: "Websites & landing pages",
-    description: "Designed, built and deployed for businesses and creators.",
-    icon: <FaLaptopCode />,
+    title: "Data-heavy UIs",
+    description: "60,000-row bulk editing at Nike, with no lag.",
+    icon: <FaTable />,
   },
   {
     id: 2,
-    title: "MVPs & SaaS products",
-    description: "Next.js apps with auth, data and payments, shipped fast.",
-    icon: <FaRocket />,
+    title: "Frontend architecture",
+    description: "Micro-frontends that let 3 divisions ship independently.",
+    icon: <FaProjectDiagram />,
   },
   {
     id: 3,
-    title: "Figma to code",
-    description: "Pixel-perfect, responsive React from your designs.",
-    icon: <FaFigma />,
+    title: "Performance",
+    description: "35% faster page loads for 8k+ users.",
+    icon: <FaTachometerAlt />,
   },
   {
     id: 4,
-    title: "Performance & architecture",
-    description: "Audits and fixes for slow, data-heavy React apps.",
-    icon: <FaTachometerAlt />,
+    title: "End-to-end ownership",
+    description: "From the UI to the APIs feeding 10+ downstream systems.",
+    icon: <FaLayerGroup />,
   },
 ];

@@ -3,6 +3,7 @@ import { NavHashLink as NavLink } from "react-router-hash-link";
 import { HiArrowRight } from "react-icons/hi";
 import Reveal from "../Common/Reveal/Reveal";
 
+import { RESUME_URL } from "../Navbar/Navbar";
 import { servicesData } from "../../data/servicesData";
 import "./Services.css";
 
@@ -17,16 +18,28 @@ function Services() {
             <div className="services-intro">
               <span className="section-eyebrow">Work with me</span>
               <h2 className="services-title">
-                Available for a few freelance projects
+                Need someone who owns the hard parts of the engineering?
               </h2>
               <p>
-                Fixed-price or hourly, for startups, agencies and businesses
-                worldwide. Tell me what you're building and I'll reply within
-                a day.
+                I'm always happy to talk about senior frontend and product
+                engineering work where performance, scale and UX matter.
               </p>
-              <NavLink to="/#contacts" smooth className="btn btn-primary">
-                Start a project <HiArrowRight />
-              </NavLink>
+              <div className="services-actions">
+                <NavLink to="/#contacts" smooth className="btn btn-primary">
+                  Get in touch <HiArrowRight />
+                </NavLink>
+                <a
+                  href={RESUME_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn btn-ghost"
+                >
+                  Resume
+                </a>
+              </div>
+              <small className="services-note">
+                I also take on the occasional freelance project.
+              </small>
             </div>
 
             <ul className="services-list">
