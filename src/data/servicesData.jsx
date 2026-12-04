@@ -3,6 +3,7 @@ import {
   FaProjectDiagram,
   FaTachometerAlt,
   FaLayerGroup,
+  FaRobot,
 } from "react-icons/fa";
 
 // What I bring to a team, shown in the "Work with me" block.
@@ -31,5 +32,11 @@ export const servicesData = [
     title: "End-to-end ownership",
     description: "From the UI to the APIs feeding 10+ downstream systems.",
     icon: <FaLayerGroup />,
+  },
+  {
+    id: 5,
+    title: "AI-native workflow",
+    description: "Faster with Claude Code and Cursor, same quality bar.",
+    icon: <FaRobot />,
   },
 ];

@@ -18,6 +18,10 @@ export const skillGroups = [
     ],
   },
   {
+    title: "AI engineering",
+    items: ["Claude Code", "Cursor", "LLM chatbots"],
+  },
+  {
     title: "Backend & infra",
     items: [
       "Node.js",

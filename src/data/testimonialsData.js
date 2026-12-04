@@ -28,11 +28,11 @@ Thank you for consistently moving the build forward during the long stretch from
 You are a reliable builder who helps turn a roadmap into something users can trust. `,
   },
   {
-    id: 0,
-    name: "Srinath Kudal",
-    title: "Engineering Manager at Nike",
-    linkedin: "https://www.linkedin.com/in/skudal/",
-    text: "Bhaskar(Be on the Offense Always) has made an exceptional impact since joining out team one month ago. He developed multiple approaches for data storage in out frontend application, complete with performance metrics, which helped us select the optimal solution and significantly improve application performance. AS a new team member, his contributions exceed expectations, and his innovative thinking is truly next level.",
+    id: 0.4,
+    name: "Akash Mishra",
+    title: "Software Engineer 3 at Nike",
+    linkedin: "https://www.linkedin.com/in/akash-mishra-a87a21107/",
+    text: `I highly recommend Bhaskar as a standout SDE 2. I’ve seen him consistently deliver scalable, high-quality code. He is also an AI-native developer who heavily leverages AI tools to accelerate delivery and solve complex engineering problems. What truly sets him apart is his ownership and leadership. On a critical project involving heavy data distribution to multiple downstream teams, Bhaskar took charge—coordinating with all consumer groups to finalize payload contracts and ensuring everything shipped on time. He brings a rare mix of strong technical execution and cross-team management.`,
   },
   {
     id: 0.3,
@@ -42,11 +42,11 @@ You are a reliable builder who helps turn a roadmap into something users can tru
     text: `Honestly, this high-five is coming in a bit late, but I want to highlight how wonderful it was working with you during the sprints where we took the lead on some of the primary deliverables. During our long stints of collaboration, which sometimes extended deep into the night, your ability to harmonise efforts with your teammate stood out the most for me, a certain kind of technical empathy was clearly on show. Engineering can be challenging at times, but great teammates make it possible to strive for tough excellence. It wasn’t easy, but working with you, and because of you, we were able to achieve our goals, which included quite a few deliverables in Q4 and intermediary demos. I’m truly grateful for the experience and look forward to more.`,
   },
   {
-    id: 0.4,
-    name: "Akash Mishra",
-    title: "Software Engineer 3 at Nike",
-    linkedin: "https://www.linkedin.com/in/akash-mishra-a87a21107/",
-    text: `I highly recommend Bhaskar as a standout SDE 2. I’ve seen him consistently deliver scalable, high-quality code. He is also an AI-native developer who heavily leverages AI tools to accelerate delivery and solve complex engineering problems. What truly sets him apart is his ownership and leadership. On a critical project involving heavy data distribution to multiple downstream teams, Bhaskar took charge—coordinating with all consumer groups to finalize payload contracts and ensuring everything shipped on time. He brings a rare mix of strong technical execution and cross-team management.`,
+    id: 0,
+    name: "Srinath Kudal",
+    title: "Engineering Manager at Nike",
+    linkedin: "https://www.linkedin.com/in/skudal/",
+    text: "Bhaskar(Be on the Offense Always) has made an exceptional impact since joining out team one month ago. He developed multiple approaches for data storage in out frontend application, complete with performance metrics, which helped us select the optimal solution and significantly improve application performance. AS a new team member, his contributions exceed expectations, and his innovative thinking is truly next level.",
   },
   {
     id: 1,
